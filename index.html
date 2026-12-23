@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MGSML SKY PROJECT - Profile & Network</title>
+    <title>MGSML SKY PROJECT - Affiliate</title>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 
     <script>
         const firebaseConfig = {
@@ -20,7 +19,6 @@
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
-        const auth = firebase.auth();
         try {
             db.enablePersistence().catch((err) => console.log("Persistence note:", err.code));
         } catch (e) {}
@@ -39,661 +37,335 @@
             --text-muted: #9ca3af;
             --border-color: #1f2937;
         }
-
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         body {
-            margin: 0;
-            padding: 0;
+            margin: 0; padding: 0;
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: radial-gradient(circle at top, #0f172a 0%, #030712 70%);
-            color: var(--text-main);
-            min-height: 100vh;
-            padding-bottom: 36px;
-            overflow-x: hidden;
+            background: radial-gradient(circle at top, #0f172a 0%, #030712 72%);
+            color: var(--text-main); min-height: 100vh; padding-bottom: 52px; overflow-x: hidden;
         }
-
         .top-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            height: 56px;
-            background: rgba(9, 13, 22, 0.96);
-            backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100; height: 64px;
+            background: rgba(9, 13, 22, 0.96); backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 14px;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
         }
+        .header-brand {
+            display: flex; align-items: center; gap: 11px;
+            cursor: pointer; user-select: none;
+        }
+        .header-logo {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: linear-gradient(135deg, #0284c7, #38bdf8 55%, #10b981);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .header-logo svg { width: 24px; height: 24px; fill: #ffffff; }
+        .brand-text-wrap { display: flex; flex-direction: column; }
+        .header-title { font-size: 14px; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; }
+        .header-sub { font-size: 10px; font-weight: 700; color: var(--primary-sky); letter-spacing: 0.6px; text-transform: uppercase; }
+        .header-btn {
+            background: rgba(56, 189, 248, 0.14); color: var(--primary-sky);
+            border: 1px solid var(--primary-sky); border-radius: 10px;
+            padding: 8px 13px; font-size: 11px; font-weight: 800; cursor: pointer;
+        }
+        .container {
+            width: 100%; max-width: 540px; margin: 0 auto;
+            padding: 20px 16px; display: flex; flex-direction: column; gap: 22px;
+        }
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 18px; padding: 20px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+        .section-title { margin: 0 0 14px 0; font-size: 13px; font-weight: 900; color: var(--primary-sky); text-transform: uppercase; letter-spacing: 0.4px; }
+        .field-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 14px; margin-bottom: 6px; }
+        .custom-input, .share-textarea {
+            width: 100%; padding: 12px 14px; margin: 0 0 12px 0;
+            background: var(--card-dark); border: 1px solid var(--border-color); border-radius: 11px;
+            color: #ffffff; font-size: 12px; font-weight: 600;
+        }
+        .share-textarea { min-height: 132px; resize: vertical; line-height: 1.5; }
+        .action-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
+        .btn-green {
+            width: 100%; padding: 12px 14px; border: none; border-radius: 11px;
+            background: linear-gradient(135deg, #059669, #10b981); color: #ffffff;
+            font-size: 12px; font-weight: 900; cursor: pointer; text-transform: uppercase;
+        }
+        .btn-sky {
+            width: 100%; padding: 12px 14px; border-radius: 11px;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid var(--primary-sky);
+            color: var(--primary-sky); font-size: 12px; font-weight: 800; cursor: pointer;
+        }
+        .btn-gold {
+            width: 100%; padding: 12px 14px; border-radius: 11px;
+            background: rgba(245, 158, 11, 0.14); border: 1px solid var(--gold);
+            color: var(--gold); font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 10px;
+        }
+        .btn-danger {
+            width: 100%; padding: 12px 14px; border-radius: 11px;
+            background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger);
+            color: #fca5a5; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 10px;
+        }
+        .social-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px;
+        }
+        .social-btn {
+            background: var(--card-dark); border: 1px solid #243044; border-radius: 12px;
+            padding: 12px 8px; color: #ffffff; font-size: 11px; font-weight: 800;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+        }
+        .social-btn:hover { border-color: var(--primary-sky); }
+        .social-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary-sky); }
+        .social-btn.wa .social-dot { background: #22c55e; }
+        .social-btn.tg .social-dot { background: #38bdf8; }
+        .social-btn.fb .social-dot { background: #60a5fa; }
+        .social-btn.x .social-dot { background: #e5e7eb; }
+        .social-btn.rd .social-dot { background: #fb923c; }
+        .social-btn.ln .social-dot { background: #34d399; }
 
-        .header-title {
+        .download-slot-box {
+            margin-top: 16px; background: var(--card-dark); border: 1px solid #1e293b;
+            border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+        }
+        .download-slot-box.is-active {
+            border-color: rgba(239, 68, 68, 0.65);
+            box-shadow: 0 10px 26px rgba(239, 68, 68, 0.16);
+        }
+        .slot-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; }
+        .slot-badge { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 900; }
+        .slot-badge.active { background: rgba(16, 185, 129, 0.16); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.5); }
+        .slot-badge.inactive { background: rgba(156, 163, 175, 0.14); color: var(--text-muted); border: 1px solid #374151; }
+
+        .btn-download-red {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1.5px solid #fca5a5;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #b91c1c, #ef4444 60%, #dc2626);
+            color: #ffffff;
             font-size: 14px;
             font-weight: 900;
-            color: var(--primary-sky);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
-        }
-
-        .header-btn {
-            background: rgba(56, 189, 248, 0.14);
-            color: var(--primary-sky);
-            border: 1px solid var(--primary-sky);
-            border-radius: 8px;
-            padding: 6px 11px;
-            font-size: 11px;
-            font-weight: 800;
             cursor: pointer;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-        }
-
-        .profile-hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .avatar-frame {
-            width: 92px;
-            height: 92px;
-            border-radius: 50%;
-            border: 3px solid var(--primary-sky);
-            background: var(--card-dark);
+            box-shadow: 0 8px 22px rgba(239, 68, 68, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
-        }
-
-        .avatar-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: none;
-        }
-
-        .avatar-emoji { font-size: 36px; }
-
-        .full-name {
-            margin: 10px 0 4px 0;
-            font-size: 19px;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .uid-pill {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent-green);
-            border: 1px solid var(--accent-green);
-            padding: 3px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 900;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-top: 14px;
-            width: 100%;
-        }
-
-        .stat-box {
-            background: var(--card-dark);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 11px;
-            text-align: center;
-        }
-
-        .stat-label {
-            font-size: 10px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .stat-value {
-            margin-top: 4px;
-            font-size: 15px;
-            font-weight: 900;
-            color: var(--gold);
-        }
-
-        .stat-value.green { color: var(--accent-green); }
-        .stat-value.sky { color: var(--primary-sky); }
-
-        .section-title {
-            margin: 0 0 10px 0;
-            font-size: 13px;
-            font-weight: 900;
-            color: var(--primary-sky);
-            text-transform: uppercase;
-        }
-
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 8px 0;
-            border-bottom: 1px solid #1e293b;
-            font-size: 12px;
-        }
-
-        .info-row:last-child { border-bottom: none; }
-        .info-key { color: var(--text-muted); font-weight: 700; }
-        .info-val { color: #ffffff; font-weight: 800; text-align: right; word-break: break-word; }
-
-        .field-label {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
-
-        .custom-input, .share-textarea {
-            width: 100%;
-            padding: 10px 12px;
-            margin: 5px 0 8px 0;
-            background: var(--card-dark);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .share-textarea {
-            min-height: 126px;
-            resize: vertical;
-            line-height: 1.45;
-        }
-
-        .btn-green {
-            width: 100%;
-            padding: 11px;
-            border: none;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 900;
-            cursor: pointer;
-            text-transform: uppercase;
-            margin-top: 6px;
-        }
-
-        .btn-sky {
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid var(--primary-sky);
-            color: var(--primary-sky);
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            margin-top: 6px;
-        }
-
-        .btn-danger {
-            width: 100%;
-            padding: 11px;
-            border-radius: 8px;
-            background: rgba(239, 68, 68, 0.16);
-            border: 1px solid var(--danger);
-            color: #fca5a5;
-            font-size: 12px;
-            font-weight: 900;
-            cursor: pointer;
-            text-transform: uppercase;
-            margin-top: 8px;
-        }
-
-        .action-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
         }
-
-        .download-slot-box {
-            margin-top: 10px;
-            background: var(--card-dark);
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 10px;
+        .btn-download-red:disabled {
+            background: rgba(156, 163, 175, 0.12);
+            border: 1px solid #374151;
+            color: #9ca3af;
+            box-shadow: none;
+            cursor: not-allowed;
         }
 
-        .slot-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 800;
-            margin-bottom: 6px;
+        .hero-download-card {
+            display: none;
+            background: linear-gradient(145deg, #1f0a0d, #111827 55%, #090d16);
+            border: 1.5px solid rgba(239, 68, 68, 0.7);
+            border-radius: 20px;
+            padding: 22px 20px;
+            box-shadow: 0 14px 36px rgba(239, 68, 68, 0.22);
         }
-
-        .slot-badge {
-            padding: 2px 8px;
-            border-radius: 12px;
+        .hero-download-card.visible { display: flex; flex-direction: column; gap: 14px; }
+        .hero-dl-tag {
+            align-self: flex-start;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(248, 113, 113, 0.65);
+            color: #fca5a5;
             font-size: 10px;
             font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 10px;
+            border-radius: 999px;
         }
-
-        .slot-badge.active {
-            background: rgba(16, 185, 129, 0.16);
-            color: var(--accent-green);
-            border: 1px solid rgba(16, 185, 129, 0.5);
-        }
-
-        .slot-badge.inactive {
-            background: rgba(156, 163, 175, 0.14);
-            color: var(--text-muted);
-            border: 1px solid #374151;
+        .hero-dl-title { font-size: 18px; font-weight: 900; color: #ffffff; margin: 0; }
+        .hero-dl-sub { font-size: 12px; color: #d1d5db; line-height: 1.5; margin: 0; }
+        .hero-dl-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 440px) {
+            .hero-dl-actions.two-col { grid-template-columns: repeat(2, 1fr); }
         }
 
         .notice-box {
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 11px;
-            line-height: 1.5;
-            color: #e2e8f0;
-            margin-bottom: 10px;
+            background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 12px; padding: 12px 14px; font-size: 11px; line-height: 1.55; color: #e2e8f0; margin-bottom: 12px;
         }
+        .notice-box.github-note { margin-top: 4px; margin-bottom: 0; background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.35); color: #fde68a; }
+        .notice-box.playstore-note { margin-top: 4px; margin-bottom: 0; background: rgba(156, 163, 175, 0.08); border-color: #374151; color: #d1d5db; }
+        .notice-title { font-weight: 900; color: var(--primary-sky); margin-bottom: 4px; text-transform: uppercase; font-size: 10px; }
+        .notice-box.github-note .notice-title { color: var(--gold); }
+        .notice-box.playstore-note .notice-title { color: #9ca3af; }
+        .status-text { margin-top: 12px; font-size: 11px; font-weight: 800; color: var(--accent-green); min-height: 16px; }
+        .admin-panel { border-color: rgba(245, 158, 11, 0.55); display: none; }
+        .admin-divider { border: none; border-top: 1px solid #1e293b; margin: 18px 0; }
 
-        .notice-box.github-note {
-            margin-top: 8px;
-            margin-bottom: 0;
-            background: rgba(245, 158, 11, 0.08);
-            border-color: rgba(245, 158, 11, 0.35);
-            color: #fde68a;
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(3, 7, 18, 0.85);
+            display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
         }
-
-        .notice-box.playstore-note {
-            margin-top: 8px;
-            margin-bottom: 0;
-            background: rgba(156, 163, 175, 0.08);
-            border-color: #374151;
-            color: #d1d5db;
-        }
-
-        .notice-title {
-            font-weight: 900;
-            color: var(--primary-sky);
-            margin-bottom: 3px;
-            text-transform: uppercase;
-            font-size: 10px;
-        }
-
-        .notice-box.github-note .notice-title {
-            color: var(--gold);
-        }
-
-        .notice-box.playstore-note .notice-title {
-            color: #9ca3af;
-        }
-
-        .hub-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        .hub-btn {
-            background: var(--card-dark);
-            border: 1px solid #1e293b;
-            border-radius: 9px;
-            padding: 9px 10px;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-align: left;
-        }
-
-        .hub-btn.active {
-            border-color: rgba(56, 189, 248, 0.55);
-            color: var(--primary-sky);
-        }
-
-        .tree-container {
-            margin-top: 12px;
-            background: var(--card-dark);
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 12px;
-            max-height: 320px;
-            overflow-y: auto;
-        }
-
-        .tree-root-node {
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid var(--primary-sky);
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 12px;
-            font-weight: 900;
-            color: var(--primary-sky);
-            margin-bottom: 10px;
-        }
-
-        .tree-branch {
-            margin-left: 14px;
-            padding-left: 12px;
-            border-left: 2px dashed #334155;
-            margin-top: 6px;
-        }
-
-        .tree-node {
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 8px;
-            padding: 8px 10px;
-            margin-bottom: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-        }
-
-        .tree-level-badge {
-            display: inline-block;
-            background: rgba(245, 158, 11, 0.16);
-            color: var(--gold);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            border-radius: 6px;
-            padding: 1px 6px;
-            font-size: 9px;
-            font-weight: 900;
-            margin-left: 6px;
-        }
-
-        .wallet-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 7px;
-            max-height: 260px;
-            overflow-y: auto;
-        }
-
-        .wallet-chip {
-            background: var(--card-dark);
-            border: 1px solid #1e293b;
-            border-radius: 8px;
-            padding: 8px 10px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        .status-text {
-            margin-top: 8px;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--accent-green);
-            min-height: 16px;
-        }
-
-        .empty-box {
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid var(--gold);
-            color: #fde68a;
-            border-radius: 10px;
-            padding: 14px;
-            font-size: 12px;
-            text-align: center;
-            line-height: 1.5;
+        .modal-box {
+            width: 100%; max-width: 380px; background: var(--card-bg);
+            border: 1px solid var(--gold); border-radius: 16px; padding: 20px;
         }
     </style>
 </head>
 <body>
-
     <div class="top-header">
-        <button class="header-btn" onclick="goToHeadPage()">← Head Page</button>
-        <div class="header-title">Profile & Network</div>
-        <button class="header-btn" onclick="refreshAllData()">↻ Sync</button>
+        <div class="header-brand" onclick="handleLogoTap()" title="Tap 4 times for Admin Panel">
+            <div class="header-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2L4.5 20.3l.7.7L12 18l6.8 3 .7-.7L12 2zm0 4.6l4.4 10.6-4.4-1.9-4.4 1.9L12 6.6z"/>
+                </svg>
+            </div>
+            <div class="brand-text-wrap">
+                <span class="header-title">MGSML SKY</span>
+                <span class="header-sub">Affiliate Hub</span>
+            </div>
+        </div>
+        <button class="header-btn" onclick="refreshAffiliateData()">Sync</button>
     </div>
 
     <div class="container">
-        <div id="no-user-card" class="card" style="display: none;">
-            <div class="empty-box">
-                <p style="margin: 0 0 8px 0; font-weight: 900;">No Active User Session Found</p>
-                <p style="margin: 0 0 12px 0;">Please sign in or sign up from the main Head Page to view your profile, earnings, referrals, and rewards.</p>
-                <button class="btn-green" onclick="goToHeadPage()">Open Head Page</button>
+        <div id="active-download-hero" class="hero-download-card">
+            <span class="hero-dl-tag">Official Release Ready</span>
+            <h2 class="hero-dl-title">MGSML SKY App Download</h2>
+            <p id="hero-dl-desc" class="hero-dl-sub">Configured download channels are active below. Tap to proceed.</p>
+            <div id="hero-dl-actions" class="hero-dl-actions">
+                <button type="button" id="hero-btn-github" class="btn-download-red" style="display:none;" onclick="triggerDownloadSlot('github')">Download (GitHub APK)</button>
+                <button type="button" id="hero-btn-playstore" class="btn-download-red" style="display:none;" onclick="triggerDownloadSlot('playstore')">Download (Play Store)</button>
             </div>
         </div>
 
-        <div id="hero-card" class="card profile-hero">
-            <div class="avatar-frame">
-                <span id="hero-avatar-emoji" class="avatar-emoji">👤</span>
-                <img id="hero-avatar-img" src="" alt="Profile Photo">
+        <div class="card">
+            <h3 class="section-title">Share &amp; Copy Invitation</h3>
+
+            <div class="notice-box">
+                <div class="notice-title">Transparency &amp; Official Notice</div>
+                Join only if you feel comfortable. We do not use misleading claims or forced sign-ups. Use the active download slot below (GitHub Release APK while Play Store is inactive).
             </div>
 
-            <h2 id="hero-name" class="full-name">Loading...</h2>
-            <div id="hero-uid" class="uid-pill">ID: ---</div>
-
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-label">Wallet Balance</div>
-                    <div id="stat-wallet-bal" class="stat-value green">0 SKY</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Total Token Earned</div>
-                    <div id="stat-total-earned" class="stat-value sky">0 SKY</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Downline Members</div>
-                    <div id="stat-downline-count" class="stat-value">0</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Referral Rewards</div>
-                    <div id="stat-referral-rewards" class="stat-value green">0 SKY</div>
-                </div>
-            </div>
-        </div>
-
-        <div id="details-card" class="card">
-            <h3 class="section-title">📋 Personal & Contact Information</h3>
-            <div class="info-row"><span class="info-key">Full Name</span><span id="info-name" class="info-val">---</span></div>
-            <div class="info-row"><span class="info-key">User ID</span><span id="info-uid" class="info-val">---</span></div>
-            <div class="info-row"><span class="info-key">Gmail Address</span><span id="info-email" class="info-val">---</span></div>
-            <div class="info-row"><span class="info-key">Mobile Number</span><span id="info-phone" class="info-val">---</span></div>
-            <div class="info-row"><span class="info-key">WhatsApp Number</span><span id="info-whatsapp" class="info-val">---</span></div>
-            <div class="info-row"><span class="info-key">Sponsor ID</span><span id="info-sponsor" class="info-val">---</span></div>
-        </div>
-
-        <div id="share-card" class="card">
-            <h3 class="section-title">📤 Invite, Share & App Download Slots</h3>
-
-            <div id="top-trust-notice" class="notice-box">
-                <div class="notice-title">Transparency & Official Notice</div>
-                Join only if you feel comfortable. We do not use misleading claims or forced sign-ups. Check the active download slot below (GitHub Release APK while Play Store is inactive).
-            </div>
-
-            <label class="field-label">Your Dynamic Invitation Message (Auto Sponsor ID)</label>
+            <label class="field-label">Invitation Message (Auto Sponsor ID)</label>
             <textarea id="share-invite-box" class="share-textarea" readonly></textarea>
+
             <div class="action-row">
-                <button type="button" class="btn-green" onclick="shareInviteMessage()">Share Invite</button>
-                <button type="button" class="btn-sky" onclick="copyInviteMessage()">Copy Message</button>
+                <button type="button" class="btn-green" onclick="shareInviteMessage()">Share System</button>
+                <button type="button" class="btn-sky" onclick="copyInviteMessage()">Copy Text</button>
             </div>
 
-            <div class="download-slot-box">
+            <label class="field-label">Share Directly to Social Channels</label>
+            <div class="social-grid">
+                <button type="button" class="social-btn wa" onclick="shareToChannel('whatsapp')"><span class="social-dot"></span>WhatsApp</button>
+                <button type="button" class="social-btn tg" onclick="shareToChannel('telegram')"><span class="social-dot"></span>Telegram</button>
+                <button type="button" class="social-btn fb" onclick="shareToChannel('facebook')"><span class="social-dot"></span>Facebook</button>
+                <button type="button" class="social-btn x" onclick="shareToChannel('x')"><span class="social-dot"></span>X / Twitter</button>
+                <button type="button" class="social-btn rd" onclick="shareToChannel('reddit')"><span class="social-dot"></span>Reddit</button>
+                <button type="button" class="social-btn ln" onclick="shareToChannel('linkedin')"><span class="social-dot"></span>LinkedIn</button>
+            </div>
+
+            <div id="share-status" class="status-text"></div>
+        </div>
+
+        <div class="card">
+            <h3 class="section-title">App Download Slots</h3>
+
+            <div id="box-github-slot" class="download-slot-box">
                 <div class="slot-meta">
                     <span>GitHub Release APK</span>
                     <span id="badge-github-slot" class="slot-badge inactive">INACTIVE</span>
                 </div>
-                <button type="button" id="btn-download-github" class="btn-sky" onclick="triggerDownloadSlot('github')" disabled>GitHub APK (Inactive)</button>
+                <button type="button" id="btn-download-github" class="btn-download-red" onclick="triggerDownloadSlot('github')" disabled>Download</button>
                 <div class="notice-box github-note">
                     <div class="notice-title">GitHub Release APK Security Note</div>
                     Android shows a third-party or unknown-source warning for direct GitHub APK installs. This is normal for sideloaded builds—if you trust the source, allow "Install unknown apps" for your browser or app in Android security settings and proceed.
                 </div>
             </div>
 
-            <div class="download-slot-box">
+            <div id="box-playstore-slot" class="download-slot-box">
                 <div class="slot-meta">
                     <span>Play Store Download</span>
                     <span id="badge-playstore-slot" class="slot-badge inactive">INACTIVE</span>
                 </div>
-                <button type="button" id="btn-download-playstore" class="btn-sky" onclick="triggerDownloadSlot('playstore')" disabled>Play Store (Inactive)</button>
+                <button type="button" id="btn-download-playstore" class="btn-download-red" onclick="triggerDownloadSlot('playstore')" disabled>Download</button>
                 <div class="notice-box playstore-note">
                     <div class="notice-title">Play Store Channel Notice</div>
-                    This slot stays inactive until an official Play Store listing link is configured in CMS.
+                    This slot stays inactive until an official Play Store listing link is configured in Admin CMS.
                 </div>
             </div>
-
-            <div id="share-status" class="status-text"></div>
         </div>
 
-        <div id="hubs-card" class="card">
-            <h3 class="section-title">⛏️ Connected Mining Hubs (CMS)</h3>
-            <div id="mining-hubs-list" class="hub-grid"></div>
+        <div id="admin-panel" class="card admin-panel">
+            <h3 class="section-title" style="color: var(--gold);">Affiliate Admin CMS (settings/admin_cms)</h3>
+
+            <label class="field-label">Home / Head Page URL</label>
+            <input type="url" id="cms-head-url" class="custom-input" placeholder="https://mgsml-sky.github.io/mgsml-mining-headroom/">
+
+            <label class="field-label">GitHub Release APK Link (Direct .apk URL)</label>
+            <input type="url" id="cms-github-url" class="custom-input" placeholder="https://github.com/.../releases/download/.../MGSML-SKY.apk">
+
+            <label class="field-label">Play Store Download Link</label>
+            <input type="url" id="cms-playstore-url" class="custom-input" placeholder="https://play.google.com/store/apps/details?id=...">
+
+            <button type="button" class="btn-green" onclick="saveAffiliateCms()">Save Download Links to CMS</button>
+            <div id="admin-status" class="status-text"></div>
+
+            <hr class="admin-divider">
+
+            <h3 class="section-title" style="color: var(--gold);">Change Admin PIN</h3>
+            <label class="field-label">Current PIN</label>
+            <input type="password" id="pin-current-input" class="custom-input" inputmode="numeric" placeholder="Current PIN">
+            <label class="field-label">New PIN (3–8 digits)</label>
+            <input type="password" id="pin-new-input" class="custom-input" inputmode="numeric" placeholder="New PIN">
+            <button type="button" class="btn-gold" onclick="changeAdminPin()">Update Admin PIN</button>
+            <button type="button" class="btn-danger" onclick="lockAdminPanel()">Lock Admin Panel</button>
+            <div id="pin-status" class="status-text"></div>
         </div>
+    </div>
 
-        <div id="settings-card" class="card">
-            <h3 class="section-title">⚙️ Profile Settings</h3>
-
-            <label class="field-label">Change Profile Photo</label>
-            <input type="file" id="settings-photo-input" accept="image/*" style="display: none;" onchange="handleSettingsPhotoChange(event)">
-            <button type="button" class="btn-sky" onclick="triggerProfileImagePicker()">📷 Choose & Change Profile Image</button>
-
-            <label class="field-label">Full Name</label>
-            <input type="text" id="settings-name-input" class="custom-input" placeholder="Enter Full Name">
-
-            <label class="field-label">WhatsApp Number</label>
-            <input type="tel" id="settings-whatsapp-input" class="custom-input" placeholder="Enter WhatsApp Number">
-
-            <button type="button" class="btn-green" onclick="saveProfileSettings()">Save Profile Settings</button>
-            <button type="button" class="btn-danger" onclick="logoutCurrentSession()">🚪 Log Out Account</button>
-            <div id="settings-status" class="status-text"></div>
-        </div>
-
-        <div id="network-card" class="card">
-            <h3 class="section-title">🌳 Downline Tree View & Referral Rewards</h3>
-            <div class="info-row"><span class="info-key">Direct Referrals (Level 1)</span><span id="net-direct-count" class="info-val">0</span></div>
-            <div class="info-row"><span class="info-key">Total Team Under User (All Levels)</span><span id="net-total-downline" class="info-val">0</span></div>
-            <div class="info-row"><span class="info-key">Active Referral Reward Rate</span><span id="net-reward-rate" class="info-val">100 SKY</span></div>
-
-            <div class="tree-container" id="referral-tree-view">
-                <div style="font-size: 11px; color: var(--text-muted);">Loading referral tree...</div>
+    <div id="pin-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h3 class="section-title" style="color: var(--gold);">Admin PIN Unlock</h3>
+            <label class="field-label">Enter Admin PIN</label>
+            <input type="password" id="pin-unlock-input" class="custom-input" inputmode="numeric" placeholder="Enter PIN">
+            <div class="action-row">
+                <button type="button" class="btn-green" onclick="verifyAdminPin()">Unlock</button>
+                <button type="button" class="btn-danger" style="margin-top:0;" onclick="closePinModal()">Cancel</button>
             </div>
+            <div id="modal-pin-status" class="status-text"></div>
         </div>
-
-        <div id="wallets-card" class="card">
-            <h3 class="section-title">🪙 Token Wallets & Balances</h3>
-            <div id="wallets-list" class="wallet-grid"></div>
-        </div>
-
-        <button type="button" class="btn-sky" onclick="goToHeadPage()">🏠 Back to Main Head Page</button>
     </div>
 
     <script>
         const DEFAULT_HEAD_PAGE_URL = "https://mgsml-sky.github.io/mgsml-mining-headroom/";
+        const DEFAULT_ADMIN_PIN = "2580";
+        const ADMIN_PIN_STORAGE_KEY = "mgsml_affiliate_admin_pin";
+
         let headPageUrl = DEFAULT_HEAD_PAGE_URL;
         let githubReleaseUrl = "";
         let playStoreUrl = "";
-        let miningLinksMap = {};
-
-        const globalTokens = [
-            "STAR", "MG", "SCS", "MLF", "MTR", "BULT", "JKR", "MGSML",
-            "BLH", "BRH", "HRM", "DOJI", "SGP", "ULG",
-            "BWD", "SKY", "RKT", "GME", "SSR", "TPY"
-        ];
-
-        const tokenAliasMap = {
-            SKY: ["tokenBalance", "skyBalance", "sky", "sky_balance"],
-            BLH: ["bullishBalance", "blhBalance", "blh", "bullish", "bullish_balance"],
-            JKR: ["jokerBalance", "jkrBalance", "jkr", "joker", "joker_balance"],
-            STAR: ["starBalance", "star_balance"],
-            MG: ["mgBalance", "mg_balance"],
-            MGSML: ["mgsmlBalance", "mgsml_balance"]
-        };
-
         let currentUid = "";
-        let currentUser = null;
-        let referralConfig = { token: "SKY", amount: 100 };
-        let directReferrals = [];
-        let totalDownlineCount = 0;
-        let walletInitializedForUid = "";
-
-        let unsubUser = null;
         let unsubCms = null;
-        let unsubUsersCollection = null;
-        let authUnsub = null;
+
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+        let adminUnlocked = false;
 
         const storage = {
-            get(key) {
-                try { return localStorage.getItem(key) || ""; } catch (e) { return ""; }
-            },
-            set(key, val) {
-                try { localStorage.setItem(key, val); } catch (e) {}
-            },
-            remove(key) {
-                try { localStorage.removeItem(key); } catch (e) {}
-            },
-            clearSession() {
-                try { sessionStorage.clear(); } catch (e) {}
-            }
+            get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+            set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
         };
 
         const NativeBridge = {
-            openImagePicker() {
-                try {
-                    if (window.Android && typeof window.Android.pickProfileImage === "function") {
-                        window.Android.pickProfileImage();
-                        return;
-                    }
-                    if (window.Sketchware && typeof window.Sketchware.pickProfileImage === "function") {
-                        window.Sketchware.pickProfileImage();
-                        return;
-                    }
-                } catch (e) {}
-
-                const input = document.getElementById("settings-photo-input");
-                if (input) {
-                    input.value = "";
-                    input.click();
-                }
-            },
             openUrl(url) {
                 if (!url) return;
                 try {
-                    if (window.Android && typeof window.Android.openUrl === "function") {
-                        window.Android.openUrl(url);
-                        return;
-                    }
-                    window.location.href = url;
-                } catch (e) {
-                    window.location.href = url;
-                }
+                    if (window.Android && typeof window.Android.openUrl === "function") return window.Android.openUrl(url);
+                } catch (e) {}
+                window.open(url, "_blank", "noopener,noreferrer") || (window.location.href = url);
             },
             downloadFile(url, fileName) {
                 if (!url) return false;
@@ -725,83 +397,188 @@
             },
             notifyStatus(msg) {
                 try {
-                    if (window.Android && typeof window.Android.showToast === "function") {
-                        window.Android.showToast(msg);
-                    }
+                    if (window.Android && typeof window.Android.showToast === "function") window.Android.showToast(msg);
                 } catch (e) {}
             }
         };
 
-        window.onNativeImageSelected = function(base64OrDataUrl) {
-            if (!base64OrDataUrl) return;
-            const formatted = base64OrDataUrl.startsWith("data:image")
-                ? base64OrDataUrl
-                : "data:image/jpeg;base64," + base64OrDataUrl;
-            persistProfileImage(formatted);
-        };
-
-        function triggerProfileImagePicker() {
-            NativeBridge.openImagePicker();
-        }
-
         function normalizeUid(raw) {
             let id = (raw || "").trim().toUpperCase();
-            if (!id) return "";
             if (/^\d+$/.test(id)) id = "MGSML" + id;
             return id;
         }
 
         function resolveUid() {
             const params = new URLSearchParams(window.location.search);
-            const urlUid = normalizeUid(params.get("uid") || "");
-            const hashUid = normalizeUid((window.location.hash || "").replace("#", ""));
-            const activeLocal = normalizeUid(storage.get("mgsml_active_user"));
-            const legacyLocal = normalizeUid(storage.get("mgsml_user_id"));
-
-            const uid = urlUid || (hashUid.startsWith("MGSML") ? hashUid : "") || activeLocal || legacyLocal;
-            if (uid) {
-                storage.set("mgsml_active_user", uid);
-            }
+            const uid = normalizeUid(params.get("uid") || storage.get("mgsml_active_user") || storage.get("mgsml_user_id"));
+            if (uid) storage.set("mgsml_active_user", uid);
             return uid;
         }
 
-        function appendUidToUrl(baseUrl, uid) {
-            if (!baseUrl) return DEFAULT_HEAD_PAGE_URL;
-            if (!uid) return baseUrl;
-            return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}uid=${encodeURIComponent(uid)}`;
+        function getStoredPin() {
+            return storage.get(ADMIN_PIN_STORAGE_KEY) || DEFAULT_ADMIN_PIN;
         }
 
-        function goToHeadPage() {
-            NativeBridge.openUrl(appendUidToUrl(headPageUrl, currentUid));
+        function handleLogoTap() {
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            if (logoTapCount >= 4) {
+                logoTapCount = 0;
+                if (adminUnlocked) {
+                    document.getElementById("admin-panel").style.display = "block";
+                    return;
+                }
+                openPinModal();
+                return;
+            }
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1400);
+        }
+
+        function openPinModal() {
+            const statusEl = document.getElementById("modal-pin-status");
+            const inputEl = document.getElementById("pin-unlock-input");
+            statusEl.innerText = "";
+            inputEl.value = "";
+            document.getElementById("pin-modal").style.display = "flex";
+            setTimeout(() => inputEl.focus(), 60);
+        }
+
+        function closePinModal() {
+            document.getElementById("pin-modal").style.display = "none";
+        }
+
+        function verifyAdminPin() {
+            const entered = (document.getElementById("pin-unlock-input").value || "").trim();
+            const statusEl = document.getElementById("modal-pin-status");
+            if (entered === getStoredPin()) {
+                adminUnlocked = true;
+                closePinModal();
+                document.getElementById("admin-panel").style.display = "block";
+                fillCmsInputs();
+                NativeBridge.notifyStatus("Admin panel unlocked");
+            } else {
+                statusEl.style.color = "var(--danger)";
+                statusEl.innerText = "Invalid PIN.";
+            }
+        }
+
+        function lockAdminPanel() {
+            adminUnlocked = false;
+            document.getElementById("admin-panel").style.display = "none";
+            document.getElementById("pin-current-input").value = "";
+            document.getElementById("pin-new-input").value = "";
+            document.getElementById("pin-status").innerText = "";
+        }
+
+        function changeAdminPin() {
+            const currentPin = (document.getElementById("pin-current-input").value || "").trim();
+            const newPin = (document.getElementById("pin-new-input").value || "").trim();
+            const statusEl = document.getElementById("pin-status");
+
+            if (currentPin !== getStoredPin()) {
+                statusEl.style.color = "var(--danger)";
+                statusEl.innerText = "Current PIN is incorrect.";
+                return;
+            }
+            if (!/^\d{3,8}$/.test(newPin)) {
+                statusEl.style.color = "var(--danger)";
+                statusEl.innerText = "New PIN must be 3 to 8 digits.";
+                return;
+            }
+
+            storage.set(ADMIN_PIN_STORAGE_KEY, newPin);
+            db.collection("settings").doc("admin_cms").set({
+                affiliateAdminPin: newPin,
+                pinUpdatedAt: new Date().toISOString()
+            }, { merge: true }).catch(() => {});
+
+            document.getElementById("pin-current-input").value = "";
+            document.getElementById("pin-new-input").value = "";
+            statusEl.style.color = "var(--accent-green)";
+            statusEl.innerText = "Admin PIN updated.";
+            NativeBridge.notifyStatus("Admin PIN updated");
+        }
+
+        function fillCmsInputs() {
+            const headInp = document.getElementById("cms-head-url");
+            const ghInp = document.getElementById("cms-github-url");
+            const psInp = document.getElementById("cms-playstore-url");
+            if (headInp && document.activeElement !== headInp) headInp.value = headPageUrl || DEFAULT_HEAD_PAGE_URL;
+            if (ghInp && document.activeElement !== ghInp) ghInp.value = githubReleaseUrl || "";
+            if (psInp && document.activeElement !== psInp) psInp.value = playStoreUrl || "";
+        }
+
+        async function saveAffiliateCms() {
+            const nextHead = (document.getElementById("cms-head-url").value || "").trim() || DEFAULT_HEAD_PAGE_URL;
+            const nextGh = (document.getElementById("cms-github-url").value || "").trim();
+            const nextPs = (document.getElementById("cms-playstore-url").value || "").trim();
+            const statusEl = document.getElementById("admin-status");
+
+            try {
+                await db.collection("settings").doc("admin_cms").set({
+                    headPageUrl: nextHead,
+                    githubReleaseUrl: nextGh,
+                    githubApkUrl: nextGh,
+                    playStoreUrl: nextPs,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                headPageUrl = nextHead;
+                githubReleaseUrl = nextGh;
+                playStoreUrl = nextPs;
+                syncDownloadSlots();
+                updateShareBox();
+                statusEl.style.color = "var(--accent-green)";
+                statusEl.innerText = "Saved to CMS. Home and Affiliate slots updated.";
+                NativeBridge.notifyStatus("CMS links saved");
+            } catch (err) {
+                statusEl.style.color = "var(--danger)";
+                statusEl.innerText = "Save failed: " + err.message;
+            }
         }
 
         function syncDownloadSlots() {
             const ghBtn = document.getElementById("btn-download-github");
             const ghBadge = document.getElementById("badge-github-slot");
+            const ghBox = document.getElementById("box-github-slot");
+
             const psBtn = document.getElementById("btn-download-playstore");
             const psBadge = document.getElementById("badge-playstore-slot");
+            const psBox = document.getElementById("box-playstore-slot");
+
+            const heroCard = document.getElementById("active-download-hero");
+            const heroGhBtn = document.getElementById("hero-btn-github");
+            const heroPsBtn = document.getElementById("hero-btn-playstore");
+            const heroActions = document.getElementById("hero-dl-actions");
+            const heroDesc = document.getElementById("hero-dl-desc");
 
             const ghActive = Boolean(githubReleaseUrl);
             const psActive = Boolean(playStoreUrl);
 
-            if (ghBtn) {
-                ghBtn.disabled = !ghActive;
-                ghBtn.style.opacity = ghActive ? "1" : "0.45";
-                ghBtn.innerText = ghActive ? "⬇ Download GitHub Release APK" : "GitHub APK (Inactive)";
-            }
-            if (ghBadge) {
-                ghBadge.className = "slot-badge " + (ghActive ? "active" : "inactive");
-                ghBadge.innerText = ghActive ? "ACTIVE" : "INACTIVE";
-            }
+            ghBtn.disabled = !ghActive;
+            ghBtn.innerHTML = ghActive ? "Download" : "Download (Inactive)";
+            ghBadge.className = "slot-badge " + (ghActive ? "active" : "inactive");
+            ghBadge.innerText = ghActive ? "ACTIVE" : "INACTIVE";
+            ghBox.classList.toggle("is-active", ghActive);
 
-            if (psBtn) {
-                psBtn.disabled = !psActive;
-                psBtn.style.opacity = psActive ? "1" : "0.45";
-                psBtn.innerText = psActive ? "▶ Download on Play Store" : "Play Store (Inactive)";
-            }
-            if (psBadge) {
-                psBadge.className = "slot-badge " + (psActive ? "active" : "inactive");
-                psBadge.innerText = psActive ? "ACTIVE" : "INACTIVE";
+            psBtn.disabled = !psActive;
+            psBtn.innerHTML = psActive ? "Download" : "Download (Inactive)";
+            psBadge.className = "slot-badge " + (psActive ? "active" : "inactive");
+            psBadge.innerText = psActive ? "ACTIVE" : "INACTIVE";
+            psBox.classList.toggle("is-active", psActive);
+
+            heroGhBtn.style.display = ghActive ? "flex" : "none";
+            heroPsBtn.style.display = psActive ? "flex" : "none";
+            heroActions.classList.toggle("two-col", ghActive && psActive);
+
+            if (ghActive || psActive) {
+                heroCard.classList.add("visible");
+                const channels = [];
+                if (ghActive) channels.push("GitHub Release APK");
+                if (psActive) channels.push("Play Store");
+                heroDesc.innerText = `Active download channel${channels.length > 1 ? "s" : ""}: ${channels.join(" & ")}.`;
+            } else {
+                heroCard.classList.remove("visible");
             }
         }
 
@@ -809,37 +586,31 @@
             const statusEl = document.getElementById("share-status");
             const isGithub = slot === "github";
             const url = isGithub ? githubReleaseUrl : playStoreUrl;
-
             if (!url) {
-                if (statusEl) {
-                    statusEl.style.color = "var(--gold)";
-                    statusEl.innerText = isGithub
-                        ? "GitHub Release APK slot is inactive."
-                        : "Play Store download slot is inactive.";
-                }
+                statusEl.style.color = "var(--gold)";
+                statusEl.innerText = isGithub ? "GitHub Release APK slot is inactive." : "Play Store download slot is inactive.";
                 return;
             }
-
             if (isGithub) {
                 NativeBridge.downloadFile(url, "MGSML-SKY.apk");
-                if (statusEl) {
-                    statusEl.style.color = "var(--accent-green)";
-                    statusEl.innerText = "✔ Starting GitHub Release APK download...";
-                }
+                statusEl.style.color = "var(--accent-green)";
+                statusEl.innerText = "Starting GitHub Release APK download...";
             } else {
                 NativeBridge.openUrl(url);
-                if (statusEl) {
-                    statusEl.style.color = "var(--accent-green)";
-                    statusEl.innerText = "✔ Opening Play Store link...";
-                }
+                statusEl.style.color = "var(--accent-green)";
+                statusEl.innerText = "Opening Play Store link...";
             }
+        }
+
+        function buildInviteLink() {
+            const refId = normalizeUid(currentUid) || "MGSML2000";
+            const baseUrl = headPageUrl || DEFAULT_HEAD_PAGE_URL;
+            return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}ref=${encodeURIComponent(refId)}`;
         }
 
         function buildInviteMessage() {
             const refId = normalizeUid(currentUid) || "MGSML2000";
-            const baseUrl = headPageUrl || DEFAULT_HEAD_PAGE_URL;
-            const inviteLink = `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}ref=${encodeURIComponent(refId)}`;
-
+            const inviteLink = buildInviteLink();
             const downloadLines = [];
             if (githubReleaseUrl) downloadLines.push(`GitHub Release APK: ${githubReleaseUrl}`);
             if (playStoreUrl) downloadLines.push(`Play Store: ${playStoreUrl}`);
@@ -859,26 +630,46 @@
             if (box) box.value = buildInviteMessage();
         }
 
+        function shareToChannel(channel) {
+            const text = buildInviteMessage();
+            const link = buildInviteLink();
+            const encText = encodeURIComponent(text);
+            const encLink = encodeURIComponent(link);
+
+            const urls = {
+                whatsapp: `https://wa.me/?text=${encText}`,
+                telegram: `https://t.me/share/url?url=${encLink}&text=${encText}`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encLink}&quote=${encText}`,
+                x: `https://twitter.com/intent/tweet?text=${encText}`,
+                reddit: `https://www.reddit.com/submit?url=${encLink}&title=${encodeURIComponent("MGSML SKY PROJECT Invite")}`,
+                linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encLink}`
+            };
+
+            const target = urls[channel];
+            if (!target) return;
+            NativeBridge.openUrl(target);
+            const statusEl = document.getElementById("share-status");
+            statusEl.style.color = "var(--accent-green)";
+            statusEl.innerText = `Opening ${channel} share...`;
+        }
+
         async function shareInviteMessage() {
             const msg = buildInviteMessage();
             const statusEl = document.getElementById("share-status");
             updateShareBox();
-
             if (NativeBridge.shareText(msg)) {
                 statusEl.style.color = "var(--accent-green)";
-                statusEl.innerText = "✔ Share sheet opened.";
+                statusEl.innerText = "Share sheet opened.";
                 return;
             }
-
             if (navigator.share) {
                 try {
                     await navigator.share({ title: "MGSML SKY PROJECT", text: msg });
                     statusEl.style.color = "var(--accent-green)";
-                    statusEl.innerText = "✔ Invite shared.";
+                    statusEl.innerText = "Invite shared.";
                     return;
                 } catch (e) {}
             }
-
             await copyInviteMessage();
         }
 
@@ -886,536 +677,44 @@
             const msg = buildInviteMessage();
             const statusEl = document.getElementById("share-status");
             updateShareBox();
-
             try {
                 await navigator.clipboard.writeText(msg);
                 statusEl.style.color = "var(--accent-green)";
-                statusEl.innerText = "✔ Invitation message copied.";
+                statusEl.innerText = "Invitation message copied.";
                 NativeBridge.notifyStatus("Invite copied");
             } catch (e) {
-                const box = document.getElementById("share-invite-box");
-                if (box) {
-                    box.focus();
-                    box.select();
-                }
                 statusEl.style.color = "var(--gold)";
                 statusEl.innerText = "Select and copy the message manually.";
-            }
-        }
-
-        function openMiningHub(token) {
-            const rawUrl = miningLinksMap[token] || headPageUrl;
-            NativeBridge.openUrl(appendUidToUrl(rawUrl, currentUid));
-        }
-
-        function renderMiningHubs() {
-            const grid = document.getElementById("mining-hubs-list");
-            if (!grid) return;
-            grid.innerHTML = "";
-
-            const featured = ["SKY", "BLH", "JKR", "MGSML", "STAR", "MG"];
-            featured.forEach(token => {
-                const url = miningLinksMap[token];
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "hub-btn" + (url ? " active" : "");
-                btn.innerHTML = `<span>${token} Miner</span><span>${url ? "↗" : "Head"}</span>`;
-                btn.onclick = () => openMiningHub(token);
-                grid.appendChild(btn);
-            });
-        }
-
-        function detachListeners() {
-            if (unsubUser) { unsubUser(); unsubUser = null; }
-            if (unsubCms) { unsubCms(); unsubCms = null; }
-            if (unsubUsersCollection) { unsubUsersCollection(); unsubUsersCollection = null; }
-        }
-
-        async function logoutCurrentSession() {
-            const statusEl = document.getElementById("settings-status");
-            statusEl.style.color = "var(--gold)";
-            statusEl.innerText = "Logging out...";
-
-            detachListeners();
-            if (authUnsub) { authUnsub(); authUnsub = null; }
-
-            try {
-                await auth.signOut();
-            } catch (e) {
-                console.log("Auth signOut note:", e);
-            }
-
-            const keysToRemove = [
-                "mgsml_active_user",
-                "mgsml_user_id",
-                "mgsml_profile_photo",
-                "mgsml_session_uid"
-            ];
-            if (currentUid) keysToRemove.push("mgsml_profile_photo_" + currentUid);
-            keysToRemove.forEach(k => storage.remove(k));
-            storage.clearSession();
-
-            currentUid = "";
-            currentUser = null;
-            walletInitializedForUid = "";
-
-            NativeBridge.notifyStatus("Logged out");
-            const target = `${headPageUrl}${headPageUrl.includes("?") ? "&" : "?"}logged_out=1`;
-            window.location.replace(target);
-        }
-
-        function parseSafeNumber(v) {
-            if (typeof v === "number") return Number.isFinite(v) ? v : 0;
-            if (typeof v === "string") {
-                const cleaned = v.replace(/[^0-9.-]/g, "");
-                const n = Number(cleaned);
-                return Number.isFinite(n) ? n : 0;
-            }
-            return 0;
-        }
-
-        function getBalance(data, tokenName) {
-            if (!data) return 0;
-            const upper = String(tokenName || "").toUpperCase();
-
-            if (data.wallets && typeof data.wallets === "object") {
-                if (data.wallets[upper] !== undefined && data.wallets[upper] !== null) {
-                    return parseSafeNumber(data.wallets[upper]);
-                }
-                const key = Object.keys(data.wallets).find(k => k.toUpperCase() === upper);
-                if (key !== undefined && data.wallets[key] !== undefined && data.wallets[key] !== null) {
-                    return parseSafeNumber(data.wallets[key]);
-                }
-            }
-
-            const aliases = tokenAliasMap[upper] || [];
-            for (const alias of aliases) {
-                if (data[alias] !== undefined && data[alias] !== null) {
-                    return parseSafeNumber(data[alias]);
-                }
-            }
-
-            const lowerDefault = upper.toLowerCase() + "Balance";
-            if (data[lowerDefault] !== undefined && data[lowerDefault] !== null) {
-                return parseSafeNumber(data[lowerDefault]);
-            }
-            if (data[upper] !== undefined && data[upper] !== null) {
-                return parseSafeNumber(data[upper]);
-            }
-
-            if (data.tokenName && String(data.tokenName).toUpperCase() === upper && data.tokenBalance !== undefined) {
-                return parseSafeNumber(data.tokenBalance);
-            }
-
-            return 0;
-        }
-
-        async function ensureAllTokensInUserDoc(uid, data) {
-            if (!uid || !data || walletInitializedForUid === uid) return;
-            walletInitializedForUid = uid;
-
-            const existingWallets = (data.wallets && typeof data.wallets === "object") ? data.wallets : {};
-            const missingPatch = {};
-            let hasMissing = false;
-
-            globalTokens.forEach(tk => {
-                const keyExists = Object.prototype.hasOwnProperty.call(existingWallets, tk);
-                if (!keyExists) {
-                    hasMissing = true;
-                    const aliasVal = getBalance({ ...data, wallets: {} }, tk);
-                    missingPatch[`wallets.${tk}`] = aliasVal;
-                }
-            });
-
-            if (hasMissing) {
-                try {
-                    await db.collection("users").doc(uid).update(missingPatch);
-                } catch (e) {
-                    console.log("Wallet backfill note:", e);
-                }
-            }
-        }
-
-        function renderAvatarImage(src) {
-            const img = document.getElementById("hero-avatar-img");
-            const emoji = document.getElementById("hero-avatar-emoji");
-            if (src && src.trim() !== "") {
-                img.src = src;
-                img.style.display = "block";
-                emoji.style.display = "none";
-            } else {
-                img.src = "";
-                img.style.display = "none";
-                emoji.style.display = "block";
-            }
-        }
-
-        function computeEarningsAndRewards(data) {
-            const activeToken = (data && data.tokenName) ? data.tokenName : "SKY";
-            const walletBal = getBalance(data, activeToken);
-
-            const refToken = referralConfig.token || activeToken;
-            const refRate = parseSafeNumber(referralConfig.amount);
-            const directCount = directReferrals.length;
-
-            const rewardMap = (data && data.referralRewardsByUser && typeof data.referralRewardsByUser === "object")
-                ? data.referralRewardsByUser
-                : {};
-
-            let totalRefReward = 0;
-            if (Object.keys(rewardMap).length > 0) {
-                Object.values(rewardMap).forEach(val => {
-                    totalRefReward += parseSafeNumber(val);
-                });
-            } else if (data && data.referralEarned !== undefined) {
-                totalRefReward = parseSafeNumber(data.referralEarned);
-            } else {
-                totalRefReward = directCount * refRate;
-            }
-
-            let totalEarned = 0;
-            if (data && (data.totalEarned !== undefined || data.earnedTokens !== undefined)) {
-                totalEarned = parseSafeNumber(data.totalEarned ?? data.earnedTokens);
-            } else {
-                const miningEarned = parseSafeNumber(data && data.miningEarned);
-                const taskEarned = parseSafeNumber(data && data.taskEarned);
-                const sumParts = miningEarned + taskEarned + totalRefReward;
-                totalEarned = Math.max(walletBal, sumParts);
-            }
-
-            document.getElementById("stat-wallet-bal").innerText = `${walletBal} ${activeToken}`;
-            document.getElementById("stat-total-earned").innerText = `${totalEarned} ${activeToken}`;
-            document.getElementById("stat-referral-rewards").innerText = `${totalRefReward} ${refToken}`;
-            document.getElementById("net-reward-rate").innerText = `${refRate} ${refToken}`;
-
-            renderReferralTree(rewardMap, refToken, refRate);
-        }
-
-        function buildTreeHtml(node, level, visited, rewardMap, refToken, refRate) {
-            if (!node || visited.has(node.userId)) return "";
-            visited.add(node.userId);
-
-            const mName = node.name || "Member";
-            const mUid = node.userId;
-            const earnedFromMember = (rewardMap[mUid] !== undefined)
-                ? parseSafeNumber(rewardMap[mUid])
-                : (level === 1 ? refRate : 0);
-
-            const rewardBadge = earnedFromMember > 0
-                ? `<span style="color: var(--accent-green); font-weight: 900;">+${earnedFromMember} ${refToken}</span>`
-                : `<span style="color: var(--text-muted); font-weight: 700;">Level ${level}</span>`;
-
-            let childrenHtml = "";
-            if (node.children && node.children.length > 0) {
-                const branchNodes = node.children
-                    .map(child => buildTreeHtml(child, level + 1, visited, rewardMap, refToken, refRate))
-                    .join("");
-                if (branchNodes) {
-                    childrenHtml = `<div class="tree-branch">${branchNodes}</div>`;
-                }
-            }
-
-            return `
-                <div class="tree-node">
-                    <div>
-                        <b style="color: #ffffff;">${mName}</b>
-                        <span class="tree-level-badge">L${level}</span><br>
-                        <span style="color: var(--primary-sky);">${mUid}</span>
-                    </div>
-                    <div style="text-align: right;">${rewardBadge}</div>
-                </div>
-                ${childrenHtml}
-            `;
-        }
-
-        function renderReferralTree(rewardMap, refToken, refRate) {
-            const container = document.getElementById("referral-tree-view");
-            const rootName = (currentUser && currentUser.name) ? currentUser.name : currentUid;
-
-            if (!directReferrals.length) {
-                container.innerHTML = `
-                    <div class="tree-root-node">🟢 ${rootName} (${currentUid}) — Root</div>
-                    <div style="font-size: 11px; color: var(--text-muted);">No referrals found under ${currentUid} yet.</div>
-                `;
-                return;
-            }
-
-            const visited = new Set([currentUid.toUpperCase()]);
-            const branchesHtml = directReferrals
-                .map(member => buildTreeHtml(member, 1, visited, rewardMap, refToken, refRate))
-                .join("");
-
-            container.innerHTML = `
-                <div class="tree-root-node">🟢 ${rootName} (${currentUid}) — Total Team: ${totalDownlineCount}</div>
-                <div class="tree-branch">${branchesHtml}</div>
-            `;
-        }
-
-        function subscribeNetworkAndTree(rootUid) {
-            if (unsubUsersCollection) unsubUsersCollection();
-            const cleanRoot = normalizeUid(rootUid);
-
-            unsubUsersCollection = db.collection("users").onSnapshot(snap => {
-                const childrenBySponsor = {};
-
-                snap.forEach(doc => {
-                    const d = doc.data();
-                    const uid = normalizeUid(d.userId || doc.id);
-                    const sponsor = normalizeUid(d.sponsor || "");
-                    const node = { ...d, _docId: doc.id, userId: uid, sponsor: sponsor, children: [] };
-
-                    if (sponsor) {
-                        if (!childrenBySponsor[sponsor]) childrenBySponsor[sponsor] = [];
-                        childrenBySponsor[sponsor].push(node);
-                    }
-                });
-
-                function attachChildren(parentNode, seen) {
-                    if (seen.has(parentNode.userId)) return;
-                    seen.add(parentNode.userId);
-                    const kids = childrenBySponsor[parentNode.userId] || [];
-                    parentNode.children = kids.map(k => {
-                        const copy = { ...k, children: [] };
-                        attachChildren(copy, new Set(seen));
-                        return copy;
-                    });
-                }
-
-                directReferrals = (childrenBySponsor[cleanRoot] || []).map(k => {
-                    const copy = { ...k, children: [] };
-                    attachChildren(copy, new Set([cleanRoot]));
-                    return copy;
-                });
-
-                const visitedCount = new Set([cleanRoot]);
-                const queue = [...(childrenBySponsor[cleanRoot] || [])];
-                let count = 0;
-
-                while (queue.length > 0) {
-                    const curr = queue.shift();
-                    if (visitedCount.has(curr.userId)) continue;
-                    visitedCount.add(curr.userId);
-                    count++;
-                    const nextKids = childrenBySponsor[curr.userId] || [];
-                    nextKids.forEach(nk => queue.push(nk));
-                }
-
-                totalDownlineCount = count;
-                document.getElementById("stat-downline-count").innerText = totalDownlineCount;
-                document.getElementById("net-direct-count").innerText = directReferrals.length;
-                document.getElementById("net-total-downline").innerText = totalDownlineCount;
-
-                if (currentUser) computeEarningsAndRewards(currentUser);
-            }, () => {});
-        }
-
-        function setProfileCardsVisible(visible) {
-            document.getElementById("hero-card").style.display = visible ? "flex" : "none";
-            ["details-card", "share-card", "hubs-card", "settings-card", "network-card", "wallets-card"]
-                .forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.style.display = visible ? "block" : "none";
-                });
-        }
-
-        function renderProfile(data) {
-            currentUser = data;
-            const uid = normalizeUid(data.userId || currentUid);
-            const fullName = data.name || "MGSML Member";
-            const email = data.email || "Not set";
-            const phone = data.phone || "Not set";
-            const whatsapp = data.whatsapp || data.phone || "Not set";
-            const sponsor = data.sponsorName ? `${data.sponsor} (${data.sponsorName})` : (data.sponsor || "None");
-
-            document.getElementById("no-user-card").style.display = "none";
-            setProfileCardsVisible(true);
-
-            document.getElementById("hero-name").innerText = fullName;
-            document.getElementById("hero-uid").innerText = `ID: ${uid}`;
-
-            document.getElementById("info-name").innerText = fullName;
-            document.getElementById("info-uid").innerText = uid;
-            document.getElementById("info-email").innerText = email;
-            document.getElementById("info-phone").innerText = phone;
-            document.getElementById("info-whatsapp").innerText = whatsapp;
-            document.getElementById("info-sponsor").innerText = sponsor;
-
-            const nameInp = document.getElementById("settings-name-input");
-            const waInp = document.getElementById("settings-whatsapp-input");
-            if (nameInp && document.activeElement !== nameInp) nameInp.value = fullName;
-            if (waInp && document.activeElement !== waInp) waInp.value = data.whatsapp || "";
-
-            const localPhoto = storage.get("mgsml_profile_photo_" + uid);
-            renderAvatarImage(data.photoUrl || localPhoto);
-
-            const walletsGrid = document.getElementById("wallets-list");
-            walletsGrid.innerHTML = "";
-            globalTokens.forEach(token => {
-                const bal = getBalance(data, token);
-                const valColor = bal > 0 ? "var(--accent-green)" : "var(--text-muted)";
-                const borderColor = bal > 0 ? "rgba(16, 185, 129, 0.45)" : "#1e293b";
-                const chip = document.createElement("div");
-                chip.className = "wallet-chip";
-                chip.style.borderColor = borderColor;
-                chip.innerHTML = `<span>${token}</span><span style="color: ${valColor};">${bal}</span>`;
-                walletsGrid.appendChild(chip);
-            });
-
-            updateShareBox();
-            computeEarningsAndRewards(data);
-            ensureAllTokensInUserDoc(uid, data);
-        }
-
-        function compressImage(file, done) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const maxDim = 260;
-                    let w = img.width, h = img.height;
-                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                    else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
-                    const canvas = document.createElement("canvas");
-                    canvas.width = w; canvas.height = h;
-                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                    done(canvas.toDataURL("image/jpeg", 0.72));
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        async function persistProfileImage(dataUrl) {
-            if (!currentUid) return alert("No active user found.");
-            const statusEl = document.getElementById("settings-status");
-            renderAvatarImage(dataUrl);
-            storage.set("mgsml_profile_photo_" + currentUid, dataUrl);
-            statusEl.style.color = "var(--primary-sky)";
-            statusEl.innerText = "Saving profile image to Firebase...";
-            try {
-                await db.collection("users").doc(currentUid).set({
-                    photoUrl: dataUrl,
-                    photoUpdatedAt: new Date().toISOString()
-                }, { merge: true });
-                statusEl.style.color = "var(--accent-green)";
-                statusEl.innerText = "✔ Profile image saved permanently to Firebase!";
-                NativeBridge.notifyStatus("Profile image updated");
-            } catch (err) {
-                statusEl.style.color = "var(--gold)";
-                statusEl.innerText = "Saved locally; Firestore error: " + err.message;
-            }
-        }
-
-        function handleSettingsPhotoChange(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            if (!currentUid) return alert("No active user found.");
-            const statusEl = document.getElementById("settings-status");
-            statusEl.style.color = "var(--primary-sky)";
-            statusEl.innerText = "Processing profile image...";
-            compressImage(file, persistProfileImage);
-        }
-
-        async function saveProfileSettings() {
-            if (!currentUid) return alert("No active user found.");
-            const newName = (document.getElementById("settings-name-input").value || "").trim();
-            const newWhatsapp = (document.getElementById("settings-whatsapp-input").value || "").trim();
-            const statusEl = document.getElementById("settings-status");
-            if (!newName) {
-                statusEl.style.color = "var(--danger)";
-                statusEl.innerText = "Please enter your full name.";
-                return;
-            }
-            try {
-                await db.collection("users").doc(currentUid).set({
-                    name: newName,
-                    whatsapp: newWhatsapp,
-                    updatedAt: new Date().toISOString()
-                }, { merge: true });
-                statusEl.style.color = "var(--accent-green)";
-                statusEl.innerText = "✔ Profile settings saved to Firebase!";
-                NativeBridge.notifyStatus("Profile settings saved");
-            } catch (err) {
-                statusEl.style.color = "var(--danger)";
-                statusEl.innerText = "Failed to save settings: " + err.message;
             }
         }
 
         function subscribeCms() {
             if (unsubCms) unsubCms();
             unsubCms = db.collection("settings").doc("admin_cms").onSnapshot(doc => {
-                if (doc.exists) {
-                    const d = doc.data();
-                    if (d.referralConfig) {
-                        referralConfig = { token: d.referralConfig.token || "SKY", amount: parseSafeNumber(d.referralConfig.amount) };
-                    } else if (d.tokensConfig) {
-                        referralConfig = { token: d.tokensConfig.selectedToken || "SKY", amount: parseSafeNumber(d.tokensConfig.tokenAmount) };
-                    }
-
-                    if (typeof d.headPageUrl === "string" && d.headPageUrl.trim()) {
-                        headPageUrl = d.headPageUrl.trim();
-                    }
-
-                    const rawGh = d.githubReleaseUrl || d.githubApkUrl || d.appDownloadUrl || d.apkUrl || "";
-                    const rawPs = d.playStoreUrl || "";
-                    githubReleaseUrl = typeof rawGh === "string" ? rawGh.trim() : "";
-                    playStoreUrl = typeof rawPs === "string" ? rawPs.trim() : "";
-
-                    const rawLinks = d.miningLinks || d.tokenLinks || d.moduleLinks || {};
-                    miningLinksMap = {};
-                    Object.keys(rawLinks).forEach(k => {
-                        const val = rawLinks[k];
-                        if (typeof val === "string" && val.trim()) {
-                            miningLinksMap[String(k).toUpperCase()] = val.trim();
-                        }
-                    });
-                    renderMiningHubs();
-                    syncDownloadSlots();
-                    updateShareBox();
+                if (!doc.exists) return;
+                const d = doc.data();
+                if (typeof d.headPageUrl === "string" && d.headPageUrl.trim()) headPageUrl = d.headPageUrl.trim();
+                githubReleaseUrl = String(d.githubReleaseUrl || d.githubApkUrl || d.appDownloadUrl || d.apkUrl || "").trim();
+                playStoreUrl = String(d.playStoreUrl || "").trim();
+                if (typeof d.affiliateAdminPin === "string" && /^\d{3,8}$/.test(d.affiliateAdminPin.trim())) {
+                    storage.set(ADMIN_PIN_STORAGE_KEY, d.affiliateAdminPin.trim());
                 }
-                if (currentUser) computeEarningsAndRewards(currentUser);
-            }, () => {});
+                syncDownloadSlots();
+                updateShareBox();
+                if (adminUnlocked) fillCmsInputs();
+            });
         }
 
-        function showEmptySession() {
-            document.getElementById("no-user-card").style.display = "block";
-            setProfileCardsVisible(false);
-        }
-
-        function refreshAllData() {
-            const nextUid = resolveUid();
-            if (nextUid !== currentUid) walletInitializedForUid = "";
-            currentUid = nextUid;
-
-            if (!currentUid) {
-                showEmptySession();
-                return;
-            }
-
-            if (unsubUser) unsubUser();
-            unsubUser = db.collection("users").doc(currentUid).onSnapshot(doc => {
-                if (doc.exists) {
-                    renderProfile(doc.data());
-                } else {
-                    showEmptySession();
-                }
-            }, err => console.error("User profile sync error:", err));
-
-            subscribeNetworkAndTree(currentUid);
+        function refreshAffiliateData() {
+            currentUid = resolveUid();
+            updateShareBox();
         }
 
         window.addEventListener("DOMContentLoaded", () => {
-            renderMiningHubs();
             syncDownloadSlots();
             updateShareBox();
             subscribeCms();
-            refreshAllData();
-
-            authUnsub = auth.onAuthStateChanged(user => {
-                if (!user && !resolveUid()) {
-                    showEmptySession();
-                }
-            });
+            refreshAffiliateData();
         });
     </script>
 </body>
