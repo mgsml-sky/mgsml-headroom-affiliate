@@ -2,906 +2,1420 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MGSML SKY PROJECT - Global Affiliate Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MGSML SKY PROJECT - Profile & Network</title>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfN-bzvkvDKH4zFMztm_PZVmRH01gL63Y",
+            authDomain: "mgs-mega-project.firebaseapp.com",
+            projectId: "mgs-mega-project",
+            storageBucket: "mgs-mega-project.firebasestorage.app",
+            messagingSenderId: "802244407572",
+            appId: "1:802244407572:web:05985d2c0dd43763269201"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        try {
+            db.enablePersistence().catch((err) => console.log("Persistence note:", err.code));
+        } catch (e) {}
+    </script>
 
     <style>
         :root {
-            --bg-dark: #03162b;
-            --bg-card: #082f49;
-            --sky-primary: #0284c7;
-            --sky-accent: #38bdf8;
-            --gold: #facc15;
-            --success: #10b981;
+            --bg-color: #030712;
+            --card-bg: #111827;
+            --card-dark: #090d16;
+            --primary-sky: #38bdf8;
+            --accent-green: #10b981;
+            --gold: #f59e0b;
             --danger: #ef4444;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border-color: #1f2937;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
+            margin: 0;
+            padding: 0;
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #020b18 0%, #082f49 55%, #03162b 100%);
-            color: #ffffff;
+            background: radial-gradient(circle at top, #0f172a 0%, #030712 70%);
+            color: var(--text-main);
             min-height: 100vh;
+            padding-bottom: 36px;
+            overflow-x: hidden;
+        }
+
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 56px;
+            background: rgba(9, 13, 22, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
             display: flex;
-            flex-direction: column;
             align-items: center;
-            padding: 16px 14px 42px 14px;
+            justify-content: space-between;
+            padding: 0 14px;
+        }
+
+        .header-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--primary-sky);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-btn {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--primary-sky);
+            border: 1px solid var(--primary-sky);
+            border-radius: 8px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
         }
 
         .container {
             width: 100%;
-            max-width: 480px;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
-        .top-bar {
-            background: rgba(8, 47, 73, 0.95);
-            border: 1.5px solid rgba(56, 189, 248, 0.45);
-            border-radius: 16px;
-            padding: 14px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
-        }
-
-        .brand-title {
-            font-size: 15px;
-            font-weight: 900;
-            color: var(--sky-accent);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .brand-sub {
-            font-size: 10px;
-            color: var(--gold);
-            font-weight: 700;
-            margin-top: 2px;
-            letter-spacing: 0.3px;
-        }
-
-        .top-right-actions {
-            display: flex;
-            align-items: center;
-        }
-
-        .sync-badge {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 4px 8px;
-            border-radius: 999px;
-            background: rgba(16, 185, 129, 0.16);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #6ee7b7;
-            margin-right: 6px;
-        }
-
-        .secret-dot-btn {
-            background: transparent;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #94a3b8;
-            padding: 6px 9px;
-            border-radius: 9px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            opacity: 0.7;
-        }
-
-        .secret-dot-btn:hover {
-            opacity: 1;
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
         .card {
-            background: linear-gradient(145deg, #082f49, #03162b);
-            border: 2px solid rgba(14, 165, 233, 0.55);
-            border-radius: 18px;
-            padding: 18px 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
         }
 
-        .hero-badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.16);
-            border: 1px solid var(--sky-accent);
-            color: var(--sky-accent);
-            font-size: 10px;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-size: 20px;
-            font-weight: 900;
-            line-height: 1.3;
-            margin-bottom: 8px;
-        }
-
-        .hero-desc {
-            font-size: 12.5px;
-            color: #bae6fd;
-            line-height: 1.55;
-            margin-bottom: 14px;
-        }
-
-        .sponsor-box {
-            background: #020b18;
-            border: 1.5px dashed var(--gold);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 14px;
+        .profile-hero {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
+            text-align: center;
+        }
+
+        .avatar-frame {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-sky);
+            background: var(--card-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .avatar-emoji { font-size: 36px; }
+
+        .full-name {
+            margin: 10px 0 4px 0;
+            font-size: 19px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .uid-pill {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
+            margin-top: 14px;
+            width: 100%;
         }
 
-        .sponsor-label {
+        .stat-box {
+            background: var(--card-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 11px;
+            text-align: center;
+        }
+
+        .stat-label {
             font-size: 10px;
-            color: #93c5fd;
+            color: var(--text-muted);
             text-transform: uppercase;
-            font-weight: 800;
+            font-weight: 700;
         }
 
-        .sponsor-id {
+        .stat-value {
+            margin-top: 4px;
             font-size: 15px;
             font-weight: 900;
             color: var(--gold);
-            margin-top: 2px;
         }
 
-        .mini-btn {
-            background: #0369a1;
-            border: 1px solid var(--sky-accent);
-            color: #ffffff;
-            padding: 7px 11px;
-            border-radius: 9px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .stat-value.green { color: var(--accent-green); }
+        .stat-value.sky { color: var(--primary-sky); }
 
-        .step-title {
-            font-size: 12px;
-            font-weight: 900;
-            color: var(--gold);
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            letter-spacing: 0.4px;
-        }
-
-        .step-note {
-            font-size: 11.5px;
-            color: #cbd5e1;
-            line-height: 1.45;
-            margin-bottom: 10px;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: none;
+        .section-title {
+            margin: 0 0 10px 0;
             font-size: 13px;
             font-weight: 900;
+            color: var(--primary-sky);
             text-transform: uppercase;
-            cursor: pointer;
-            letter-spacing: 0.5px;
-            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #1e293b;
+            font-size: 12px;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+        .info-key { color: var(--text-muted); font-weight: 700; }
+        .info-val { color: #ffffff; font-weight: 800; text-align: right; word-break: break-word; }
+
+        .field-label {
             display: block;
-            text-align: center;
-            text-decoration: none;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-download {
-            background: linear-gradient(135deg, #facc15, #f59e0b);
-            color: #090d16;
-            box-shadow: 0 6px 18px rgba(250, 204, 21, 0.28);
-        }
-
-        .btn-signup {
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
-            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
             margin-top: 8px;
-            box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
         }
 
-        .btn-share {
+        .custom-input, .share-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 5px 0 8px 0;
+            background: var(--card-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .share-textarea {
+            min-height: 126px;
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        .btn-green {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
             background: linear-gradient(135deg, #059669, #10b981);
             color: #ffffff;
-            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 6px;
         }
 
-        .btn-secondary {
-            background: #020b18;
-            border: 1.5px solid var(--sky-primary);
-            color: var(--sky-accent);
-            margin-top: 8px;
+        .btn-sky {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid var(--primary-sky);
+            color: var(--primary-sky);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
         }
 
         .btn-danger {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1.5px solid var(--danger);
+            width: 100%;
+            padding: 11px;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid var(--danger);
             color: #fca5a5;
-            margin-top: 8px;
-        }
-
-        .status-msg {
-            margin-top: 8px;
-            font-size: 11px;
-            color: #fde68a;
-            background: rgba(2, 11, 24, 0.75);
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            padding: 8px 10px;
-            border-radius: 10px;
-            display: none;
-        }
-
-        .quick-share-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .form-group {
-            margin-bottom: 10px;
-            text-align: left;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 11px;
-            font-weight: 800;
-            color: #bae6fd;
-            margin-bottom: 4px;
-        }
-
-        .input-field,
-        .message-box {
-            width: 100%;
-            background: #020b18;
-            border: 1.5px solid #0284c7;
-            color: #ffffff;
-            border-radius: 10px;
-            padding: 10px 12px;
             font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 8px;
         }
 
-        .message-box {
-            min-height: 125px;
-            resize: vertical;
-            line-height: 1.5;
+        .action-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
         }
 
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 9990;
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
+        .download-slot-box {
+            margin-top: 10px;
+            background: var(--card-dark);
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 10px;
         }
 
-        .modal-box {
-            width: 100%;
-            max-width: 360px;
-            background: #061326;
-            border: 1.5px solid var(--gold);
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
-        }
-
-        .admin-panel {
-            display: none;
-            background: #04101f;
-            border: 2px solid var(--gold);
-            border-radius: 18px;
-            padding: 16px;
-        }
-
-        .admin-header-row {
+        .slot-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .slot-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .slot-badge.active {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+        }
+
+        .slot-badge.inactive {
+            background: rgba(156, 163, 175, 0.14);
+            color: var(--text-muted);
+            border: 1px solid #374151;
+        }
+
+        .notice-box {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #e2e8f0;
             margin-bottom: 10px;
         }
 
-        .admin-title {
-            font-size: 13px;
+        .notice-box.github-note {
+            margin-top: 8px;
+            margin-bottom: 0;
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: #fde68a;
+        }
+
+        .notice-box.playstore-note {
+            margin-top: 8px;
+            margin-bottom: 0;
+            background: rgba(156, 163, 175, 0.08);
+            border-color: #374151;
+            color: #d1d5db;
+        }
+
+        .notice-title {
             font-weight: 900;
-            color: var(--gold);
+            color: var(--primary-sky);
+            margin-bottom: 3px;
             text-transform: uppercase;
+            font-size: 10px;
         }
 
-        .admin-divider {
-            border: none;
-            border-top: 1px solid rgba(148, 163, 184, 0.22);
-            margin: 14px 0;
+        .notice-box.github-note .notice-title {
+            color: var(--gold);
         }
 
-        .toast {
-            position: fixed;
-            bottom: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0f172a;
-            border: 1.5px solid var(--sky-accent);
+        .notice-box.playstore-note .notice-title {
+            color: #9ca3af;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .hub-btn {
+            background: var(--card-dark);
+            border: 1px solid #1e293b;
+            border-radius: 9px;
+            padding: 9px 10px;
             color: #ffffff;
-            padding: 9px 16px;
-            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+        }
+
+        .hub-btn.active {
+            border-color: rgba(56, 189, 248, 0.55);
+            color: var(--primary-sky);
+        }
+
+        .tree-container {
+            margin-top: 12px;
+            background: var(--card-dark);
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 12px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .tree-root-node {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid var(--primary-sky);
+            border-radius: 8px;
+            padding: 8px 10px;
             font-size: 12px;
-            font-weight: 700;
-            z-index: 9999;
-            display: none;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            font-weight: 900;
+            color: var(--primary-sky);
+            margin-bottom: 10px;
+        }
+
+        .tree-branch {
+            margin-left: 14px;
+            padding-left: 12px;
+            border-left: 2px dashed #334155;
+            margin-top: 6px;
+        }
+
+        .tree-node {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+        }
+
+        .tree-level-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--gold);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 6px;
+            padding: 1px 6px;
+            font-size: 9px;
+            font-weight: 900;
+            margin-left: 6px;
+        }
+
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .wallet-chip {
+            background: var(--card-dark);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .status-text {
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-green);
+            min-height: 16px;
+        }
+
+        .empty-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--gold);
+            color: #fde68a;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="top-bar">
-            <div>
-                <div class="brand-title">MGSML SKY PROJECT</div>
-                <div class="brand-sub">Global Affiliate • App Download • Sign Up</div>
-            </div>
-            <div class="top-right-actions">
-                <span class="sync-badge" id="syncStatusBadge">LOCAL</span>
-                <button class="secret-dot-btn" onclick="openAdminGateway()" title="Admin Gateway">•••</button>
-            </div>
-        </div>
 
-        <!-- Secret Admin Login Modal -->
-        <div class="modal-backdrop" id="adminLoginModal">
-            <div class="modal-box">
-                <div class="admin-title" style="margin-bottom: 8px;">Admin Gateway</div>
-                <p class="step-note">Enter your admin password / PIN to unlock settings.</p>
-
-                <div class="form-group">
-                    <label class="form-label">Admin Password / PIN</label>
-                    <input type="password" id="adminPasswordInput" class="input-field" placeholder="Enter password or PIN" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
-                </div>
-
-                <button class="btn btn-signup" onclick="verifyAdminLogin()">Login</button>
-                <button class="btn btn-secondary" onclick="closeAdminGateway()">Cancel</button>
-            </div>
-        </div>
-
-        <!-- Authenticated Secret Admin Panel -->
-        <div class="admin-panel" id="affiliateAdminPanel">
-            <div class="admin-header-row">
-                <div class="admin-title">Affiliate Admin Panel</div>
-                <button class="mini-btn" onclick="logoutAdminPanel()">Logout</button>
-            </div>
-            <p class="step-note">Configure download link, sign-up link, referral ID, share message template, or change admin password.</p>
-
-            <div class="form-group">
-                <label class="form-label">Android App Download URL (Blank / Editable):</label>
-                <input type="text" id="adminDownloadUrl" class="input-field" placeholder="Paste App Download URL here (leave blank for now)">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Sign Up / Head Page URL:</label>
-                <input type="text" id="adminSignupUrl" class="input-field" placeholder="https://mgsml-sky.github.io/mgsml-mining-headroom/">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Default / Override Sponsor ID:</label>
-                <input type="text" id="adminCustomRefId" class="input-field" placeholder="e.g. MGSML2000">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Custom Share Invite Message Template (Use {{REF_ID}} and {{LINK}}):</label>
-                <textarea id="adminInviteTemplate" class="message-box" placeholder="Write your custom invite message here..."></textarea>
-            </div>
-
-            <button class="btn btn-signup" onclick="saveAffiliateSettings()">Save Settings to Firebase</button>
-            <button class="btn btn-secondary" onclick="resetAffiliateSettings()">Reset Default Settings</button>
-
-            <hr class="admin-divider">
-
-            <div class="step-title">Change Admin Password / PIN</div>
-            <div class="form-group">
-                <label class="form-label">Current Password / PIN</label>
-                <input type="password" id="currentAdminPassInput" class="input-field" placeholder="Enter current password / PIN">
-            </div>
-            <div class="form-group">
-                <label class="form-label">New Password / PIN (Min 3 chars)</label>
-                <input type="password" id="newAdminPassInput" class="input-field" placeholder="Enter new password / PIN">
-            </div>
-            <button class="btn btn-download" onclick="changeAdminPassword()">Update Password</button>
-            <button class="btn btn-danger" onclick="logoutAdminPanel()">Lock & Logout Admin</button>
-        </div>
-
-        <!-- Main Affiliate & Onboarding Card -->
-        <div class="card">
-            <span class="hero-badge">Official Global Affiliate</span>
-            <h1 class="hero-title">Join MGSML SKY PROJECT</h1>
-            <p class="hero-desc">
-                Download the Android app first, then complete your sign up using the sponsor referral ID.
-            </p>
-
-            <div class="sponsor-box">
-                <div>
-                    <div class="sponsor-label">Sponsor / Referral ID</div>
-                    <div class="sponsor-id" id="displayRefId">MGSML2000</div>
-                </div>
-                <button class="mini-btn" onclick="copyReferralId()">Copy ID</button>
-            </div>
-
-            <!-- Step 1: Download First -->
-            <div class="step-title">Step 1: Download Android App</div>
-            <p class="step-note">
-                The download link is currently blank and ready to be configured anytime from the admin panel once your download URL is ready.
-            </p>
-            <button class="btn btn-download" onclick="handleDownloadClick()">Download Android App</button>
-            <div class="status-msg" id="downloadStatusBox"></div>
-
-            <hr class="admin-divider">
-
-            <!-- Step 2: Sign Up After Download -->
-            <div class="step-title">Step 2: Sign Up Now</div>
-            <p class="step-note">
-                After downloading and installing the app, proceed to sign up and use the Sponsor / Referral ID shown above.
-            </p>
-            <button class="btn btn-signup" onclick="handleSignupClick()">Sign Up Now</button>
-        </div>
-
-        <!-- Share Message & Referral Link Card -->
-        <div class="card">
-            <div class="step-title">Share Your Affiliate Invite</div>
-            <p class="step-note">
-                Your referral link and invite message include your ID automatically. Share or copy with one tap.
-            </p>
-
-            <div class="form-group">
-                <label class="form-label">Your Referral / Sign Up Link:</label>
-                <input type="text" id="referralLinkInput" class="input-field" readonly>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Invite Message (Controlled by Admin + Your Link):</label>
-                <textarea id="inviteMessageBox" class="message-box" readonly></textarea>
-            </div>
-
-            <button class="btn btn-share" onclick="shareInvite()">Share Invite</button>
-
-            <div class="quick-share-row">
-                <a id="whatsappDirectLink" href="#" class="btn btn-secondary" style="margin-top:0;">WhatsApp</a>
-                <a id="telegramDirectLink" href="#" class="btn btn-secondary" style="margin-top:0;">Telegram</a>
-            </div>
-
-            <button class="btn btn-secondary" onclick="copyInviteMessage()">Copy Invite Message & Link</button>
-        </div>
+    <div class="top-header">
+        <button class="header-btn" onclick="goToHeadPage()">← Head Page</button>
+        <div class="header-title">Profile & Network</div>
+        <button class="header-btn" onclick="refreshAllData()">↻ Sync</button>
     </div>
 
-    <div class="toast" id="toastBox"></div>
+    <div class="container">
+        <div id="no-user-card" class="card" style="display: none;">
+            <div class="empty-box">
+                <p style="margin: 0 0 8px 0; font-weight: 900;">No Active User Session Found</p>
+                <p style="margin: 0 0 12px 0;">Please sign in or sign up from the main Head Page to view your profile, earnings, referrals, and rewards.</p>
+                <button class="btn-green" onclick="goToHeadPage()">Open Head Page</button>
+            </div>
+        </div>
 
-    <!-- Firebase Compat SDKs (Realtime Database) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <div id="hero-card" class="card profile-hero">
+            <div class="avatar-frame">
+                <span id="hero-avatar-emoji" class="avatar-emoji">👤</span>
+                <img id="hero-avatar-img" src="" alt="Profile Photo">
+            </div>
+
+            <h2 id="hero-name" class="full-name">Loading...</h2>
+            <div id="hero-uid" class="uid-pill">ID: ---</div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Wallet Balance</div>
+                    <div id="stat-wallet-bal" class="stat-value green">0 SKY</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Token Earned</div>
+                    <div id="stat-total-earned" class="stat-value sky">0 SKY</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Downline Members</div>
+                    <div id="stat-downline-count" class="stat-value">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Referral Rewards</div>
+                    <div id="stat-referral-rewards" class="stat-value green">0 SKY</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="details-card" class="card">
+            <h3 class="section-title">📋 Personal & Contact Information</h3>
+            <div class="info-row"><span class="info-key">Full Name</span><span id="info-name" class="info-val">---</span></div>
+            <div class="info-row"><span class="info-key">User ID</span><span id="info-uid" class="info-val">---</span></div>
+            <div class="info-row"><span class="info-key">Gmail Address</span><span id="info-email" class="info-val">---</span></div>
+            <div class="info-row"><span class="info-key">Mobile Number</span><span id="info-phone" class="info-val">---</span></div>
+            <div class="info-row"><span class="info-key">WhatsApp Number</span><span id="info-whatsapp" class="info-val">---</span></div>
+            <div class="info-row"><span class="info-key">Sponsor ID</span><span id="info-sponsor" class="info-val">---</span></div>
+        </div>
+
+        <div id="share-card" class="card">
+            <h3 class="section-title">📤 Invite, Share & App Download Slots</h3>
+
+            <div id="top-trust-notice" class="notice-box">
+                <div class="notice-title">Transparency & Official Notice</div>
+                Join only if you feel comfortable. We do not use misleading claims or forced sign-ups. Check the active download slot below (GitHub Release APK while Play Store is inactive).
+            </div>
+
+            <label class="field-label">Your Dynamic Invitation Message (Auto Sponsor ID)</label>
+            <textarea id="share-invite-box" class="share-textarea" readonly></textarea>
+            <div class="action-row">
+                <button type="button" class="btn-green" onclick="shareInviteMessage()">Share Invite</button>
+                <button type="button" class="btn-sky" onclick="copyInviteMessage()">Copy Message</button>
+            </div>
+
+            <div class="download-slot-box">
+                <div class="slot-meta">
+                    <span>GitHub Release APK</span>
+                    <span id="badge-github-slot" class="slot-badge inactive">INACTIVE</span>
+                </div>
+                <button type="button" id="btn-download-github" class="btn-sky" onclick="triggerDownloadSlot('github')" disabled>GitHub APK (Inactive)</button>
+                <div class="notice-box github-note">
+                    <div class="notice-title">GitHub Release APK Security Note</div>
+                    Android shows a third-party or unknown-source warning for direct GitHub APK installs. This is normal for sideloaded builds—if you trust the source, allow "Install unknown apps" for your browser or app in Android security settings and proceed.
+                </div>
+            </div>
+
+            <div class="download-slot-box">
+                <div class="slot-meta">
+                    <span>Play Store Download</span>
+                    <span id="badge-playstore-slot" class="slot-badge inactive">INACTIVE</span>
+                </div>
+                <button type="button" id="btn-download-playstore" class="btn-sky" onclick="triggerDownloadSlot('playstore')" disabled>Play Store (Inactive)</button>
+                <div class="notice-box playstore-note">
+                    <div class="notice-title">Play Store Channel Notice</div>
+                    This slot stays inactive until an official Play Store listing link is configured in CMS.
+                </div>
+            </div>
+
+            <div id="share-status" class="status-text"></div>
+        </div>
+
+        <div id="hubs-card" class="card">
+            <h3 class="section-title">⛏️ Connected Mining Hubs (CMS)</h3>
+            <div id="mining-hubs-list" class="hub-grid"></div>
+        </div>
+
+        <div id="settings-card" class="card">
+            <h3 class="section-title">⚙️ Profile Settings</h3>
+
+            <label class="field-label">Change Profile Photo</label>
+            <input type="file" id="settings-photo-input" accept="image/*" style="display: none;" onchange="handleSettingsPhotoChange(event)">
+            <button type="button" class="btn-sky" onclick="triggerProfileImagePicker()">📷 Choose & Change Profile Image</button>
+
+            <label class="field-label">Full Name</label>
+            <input type="text" id="settings-name-input" class="custom-input" placeholder="Enter Full Name">
+
+            <label class="field-label">WhatsApp Number</label>
+            <input type="tel" id="settings-whatsapp-input" class="custom-input" placeholder="Enter WhatsApp Number">
+
+            <button type="button" class="btn-green" onclick="saveProfileSettings()">Save Profile Settings</button>
+            <button type="button" class="btn-danger" onclick="logoutCurrentSession()">🚪 Log Out Account</button>
+            <div id="settings-status" class="status-text"></div>
+        </div>
+
+        <div id="network-card" class="card">
+            <h3 class="section-title">🌳 Downline Tree View & Referral Rewards</h3>
+            <div class="info-row"><span class="info-key">Direct Referrals (Level 1)</span><span id="net-direct-count" class="info-val">0</span></div>
+            <div class="info-row"><span class="info-key">Total Team Under User (All Levels)</span><span id="net-total-downline" class="info-val">0</span></div>
+            <div class="info-row"><span class="info-key">Active Referral Reward Rate</span><span id="net-reward-rate" class="info-val">100 SKY</span></div>
+
+            <div class="tree-container" id="referral-tree-view">
+                <div style="font-size: 11px; color: var(--text-muted);">Loading referral tree...</div>
+            </div>
+        </div>
+
+        <div id="wallets-card" class="card">
+            <h3 class="section-title">🪙 Token Wallets & Balances</h3>
+            <div id="wallets-list" class="wallet-grid"></div>
+        </div>
+
+        <button type="button" class="btn-sky" onclick="goToHeadPage()">🏠 Back to Main Head Page</button>
+    </div>
 
     <script>
-        const CONFIG_KEY = "mgsml_sky_affiliate_config_v4";
-        const AUTH_KEY = "mgsml_sky_affiliate_admin_pass_v1";
-        const SESSION_KEY = "mgsml_sky_affiliate_admin_logged_in";
+        const DEFAULT_HEAD_PAGE_URL = "https://mgsml-sky.github.io/mgsml-mining-headroom/";
+        let headPageUrl = DEFAULT_HEAD_PAGE_URL;
+        let githubReleaseUrl = "";
+        let playStoreUrl = "";
+        let miningLinksMap = {};
 
-        const defaultInviteTemplate = [
-            "MGSML SKY PROJECT - Official Invitation",
-            "",
-            "Sponsor / Referral ID: {{REF_ID}}",
-            "",
-            "Step 1: Download and install the MGSML SKY app first.",
-            "Step 2: Sign up using the link & Sponsor / Referral ID above.",
-            "",
-            "Sign Up Link: {{LINK}}"
-        ].join("\n");
+        const globalTokens = [
+            "STAR", "MG", "SCS", "MLF", "MTR", "BULT", "JKR", "MGSML",
+            "BLH", "BRH", "HRM", "DOJI", "SGP", "ULG",
+            "BWD", "SKY", "RKT", "GME", "SSR", "TPY"
+        ];
 
-        const defaultConfig = {
-            appDownloadUrl: "",
-            signupUrl: "https://mgsml-sky.github.io/mgsml-mining-headroom/",
-            defaultRefId: "MGSML2000",
-            customRefId: "",
-            inviteTemplate: defaultInviteTemplate
+        const tokenAliasMap = {
+            SKY: ["tokenBalance", "skyBalance", "sky", "sky_balance"],
+            BLH: ["bullishBalance", "blhBalance", "blh", "bullish", "bullish_balance"],
+            JKR: ["jokerBalance", "jkrBalance", "jkr", "joker", "joker_balance"],
+            STAR: ["starBalance", "star_balance"],
+            MG: ["mgBalance", "mg_balance"],
+            MGSML: ["mgsmlBalance", "mgsml_balance"]
         };
 
-        // হেডপেজের Firebase config এখানে বসালে সাথে সাথে Firebase Realtime Database-এর সাথে সিঙ্ক হবে
-        const FIREBASE_CONFIG = null;
+        let currentUid = "";
+        let currentUser = null;
+        let referralConfig = { token: "SKY", amount: 100 };
+        let directReferrals = [];
+        let totalDownlineCount = 0;
+        let walletInitializedForUid = "";
 
-        let affiliateConfig = loadConfig();
-        let activeRefId = resolveReferralId();
-        let firebaseDbRef = null;
+        let unsubUser = null;
+        let unsubCms = null;
+        let unsubUsersCollection = null;
+        let authUnsub = null;
 
-        function setSyncBadge(text, isOnline) {
-            const badge = document.getElementById("syncStatusBadge");
-            if (!badge) return;
-            badge.textContent = text;
-            badge.style.background = isOnline ? "rgba(16, 185, 129, 0.16)" : "rgba(250, 204, 21, 0.14)";
-            badge.style.borderColor = isOnline ? "rgba(16, 185, 129, 0.5)" : "rgba(250, 204, 21, 0.4)";
-            badge.style.color = isOnline ? "#6ee7b7" : "#fde68a";
-        }
-
-        function initFirebaseSync() {
-            if (!FIREBASE_CONFIG || typeof firebase === "undefined") {
-                setSyncBadge("LOCAL", false);
-                return;
+        const storage = {
+            get(key) {
+                try { return localStorage.getItem(key) || ""; } catch (e) { return ""; }
+            },
+            set(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) {}
+            },
+            remove(key) {
+                try { localStorage.removeItem(key); } catch (e) {}
+            },
+            clearSession() {
+                try { sessionStorage.clear(); } catch (e) {}
             }
-            try {
-                const appInstance = firebase.apps.length
-                    ? firebase.app()
-                    : firebase.initializeApp(FIREBASE_CONFIG);
+        };
 
-                const db = firebase.database(appInstance);
-                firebaseDbRef = db.ref("mgsml_sky_project/affiliate_hub");
-                setSyncBadge("FIREBASE", true);
-
-                firebaseDbRef.on("value", (snapshot) => {
-                    const remoteData = snapshot.val();
-                    if (remoteData && typeof remoteData === "object") {
-                        affiliateConfig = Object.assign({}, defaultConfig, remoteData);
-                        saveLocalFallback(affiliateConfig);
-                        refreshUI();
-                    }
-                }, (err) => {
-                    console.warn("Firebase read error:", err);
-                    setSyncBadge("LOCAL", false);
-                });
-            } catch (err) {
-                console.warn("Firebase init error:", err);
-                setSyncBadge("LOCAL", false);
-            }
-        }
-
-        function saveLocalFallback(data) {
-            try {
-                localStorage.setItem(CONFIG_KEY, JSON.stringify(data));
-            } catch (e) {}
-            try {
-                window.name = JSON.stringify({
-                    ...(parseWindowName()),
-                    [CONFIG_KEY]: data
-                });
-            } catch (e) {}
-        }
-
-        function parseWindowName() {
-            try {
-                if (!window.name) return {};
-                const parsed = JSON.parse(window.name);
-                return (parsed && typeof parsed === "object") ? parsed : {};
-            } catch (e) {
-                return {};
-            }
-        }
-
-        function getAdminPassword() {
-            try {
-                return localStorage.getItem(AUTH_KEY) || "1234";
-            } catch (e) {
-                return "1234";
-            }
-        }
-
-        function setAdminPassword(newPass) {
-            try {
-                localStorage.setItem(AUTH_KEY, newPass);
-            } catch (e) {}
-        }
-
-        function isAdminLoggedIn() {
-            try {
-                return sessionStorage.getItem(SESSION_KEY) === "true";
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function loadConfig() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
-                if (saved) return Object.assign({}, defaultConfig, saved);
-            } catch (e) {}
-
-            const fromWindow = parseWindowName()[CONFIG_KEY];
-            if (fromWindow) {
-                return Object.assign({}, defaultConfig, fromWindow);
-            }
-            return Object.assign({}, defaultConfig);
-        }
-
-        function resolveReferralId() {
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const urlRef = (params.get("ref") || params.get("uid") || "").trim().toUpperCase();
-                if (urlRef) {
-                    try { localStorage.setItem("mgsml_last_ref_id", urlRef); } catch (e) {}
-                    return urlRef;
-                }
-            } catch (e) {}
-
-            if (affiliateConfig.customRefId && affiliateConfig.customRefId.trim()) {
-                return affiliateConfig.customRefId.trim().toUpperCase();
-            }
-
-            try {
-                const storedRef = (localStorage.getItem("mgsml_last_ref_id") || "").trim().toUpperCase();
-                if (storedRef) return storedRef;
-            } catch (e) {}
-
-            return affiliateConfig.defaultRefId;
-        }
-
-        // হেডপেজ থেকে যেখান থেকেই লোড হোক, সঠিক সাইন-আপ লিংক + রেফারেল আইডি তৈরি করবে
-        function buildSignupReferralUrl(refId) {
-            const rawSignup = (affiliateConfig.signupUrl || defaultConfig.signupUrl).trim();
-            const separator = rawSignup.includes("?") ? "&" : "?";
-            return `${rawSignup}${separator}ref=${encodeURIComponent(refId)}`;
-        }
-
-        function buildInviteMessage(refId, shareLink) {
-            let template = (affiliateConfig.inviteTemplate || defaultInviteTemplate).trim();
-            if (!template) {
-                template = defaultInviteTemplate;
-            }
-
-            let formatted = template
-                .replace(/\{\{REF_ID\}\}/gi, refId)
-                .replace(/\{\{LINK\}\}/gi, shareLink)
-                .replace(/\{\{URL\}\}/gi, shareLink);
-
-            if (!template.toUpperCase().includes("{{LINK}}") && !template.toUpperCase().includes("{{URL}}") && !formatted.includes(shareLink)) {
-                formatted = `${formatted}\n\nSign Up Link: ${shareLink}`;
-            }
-
-            return formatted;
-        }
-
-        function refreshUI() {
-            activeRefId = resolveReferralId();
-            const signupRefUrl = buildSignupReferralUrl(activeRefId);
-            const inviteText = buildInviteMessage(activeRefId, signupRefUrl);
-            const encodedText = encodeURIComponent(inviteText);
-            const encodedUrl = encodeURIComponent(signupRefUrl);
-
-            document.getElementById("displayRefId").textContent = activeRefId;
-            document.getElementById("referralLinkInput").value = signupRefUrl;
-            document.getElementById("inviteMessageBox").value = inviteText;
-
-            document.getElementById("whatsappDirectLink").href = `https://api.whatsapp.com/send?text=${encodedText}`;
-            document.getElementById("telegramDirectLink").href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
-
-            document.getElementById("adminDownloadUrl").value = affiliateConfig.appDownloadUrl || "";
-            document.getElementById("adminSignupUrl").value = affiliateConfig.signupUrl || defaultConfig.signupUrl;
-            document.getElementById("adminCustomRefId").value = affiliateConfig.customRefId || "";
-            document.getElementById("adminInviteTemplate").value = affiliateConfig.inviteTemplate || defaultInviteTemplate;
-
-            document.getElementById("affiliateAdminPanel").style.display = isAdminLoggedIn() ? "block" : "none";
-        }
-
-        function openAdminGateway() {
-            if (isAdminLoggedIn()) {
-                document.getElementById("affiliateAdminPanel").style.display = "block";
-                return;
-            }
-            const passInput = document.getElementById("adminPasswordInput");
-            passInput.value = "";
-            document.getElementById("adminLoginModal").style.display = "flex";
-            setTimeout(() => passInput.focus(), 50);
-        }
-
-        function closeAdminGateway() {
-            document.getElementById("adminPasswordInput").value = "";
-            document.getElementById("adminLoginModal").style.display = "none";
-        }
-
-        function verifyAdminLogin() {
-            const entered = document.getElementById("adminPasswordInput").value;
-            if (entered === getAdminPassword()) {
-                try { sessionStorage.setItem(SESSION_KEY, "true"); } catch (e) {}
-                closeAdminGateway();
-                document.getElementById("affiliateAdminPanel").style.display = "block";
-                showToast("Admin unlocked");
-            } else {
-                showToast("Invalid password or PIN");
-            }
-        }
-
-        function logoutAdminPanel() {
-            try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
-            document.getElementById("affiliateAdminPanel").style.display = "none";
-            document.getElementById("currentAdminPassInput").value = "";
-            document.getElementById("newAdminPassInput").value = "";
-            showToast("Admin logged out");
-        }
-
-        function changeAdminPassword() {
-            if (!isAdminLoggedIn()) {
-                showToast("Please login as admin first");
-                return;
-            }
-            const currentVal = document.getElementById("currentAdminPassInput").value;
-            const newVal = document.getElementById("newAdminPassInput").value.trim();
-
-            if (currentVal !== getAdminPassword()) {
-                showToast("Current password or PIN is incorrect");
-                return;
-            }
-            if (!newVal || newVal.length < 3) {
-                showToast("New password must be at least 3 characters");
-                return;
-            }
-
-            setAdminPassword(newVal);
-            document.getElementById("currentAdminPassInput").value = "";
-            document.getElementById("newAdminPassInput").value = "";
-            showToast("Admin password updated");
-        }
-
-        function handleDownloadClick() {
-            const statusBox = document.getElementById("downloadStatusBox");
-            const dlUrl = (affiliateConfig.appDownloadUrl || "").trim();
-
-            if (!dlUrl) {
-                statusBox.style.display = "block";
-                statusBox.textContent = "Download URL is currently blank. Once your download link is ready, add it in the Admin Panel.";
-                showToast("Download link is currently blank");
-                return;
-            }
-
-            statusBox.style.display = "none";
-            window.location.href = dlUrl;
-        }
-
-        function handleSignupClick() {
-            const finalSignupUrl = buildSignupReferralUrl(activeRefId);
-            window.location.href = finalSignupUrl;
-        }
-
-        function copyReferralId() {
-            copyText(activeRefId, `Referral ID (${activeRefId}) copied`);
-        }
-
-        function copyInviteMessage() {
-            const text = document.getElementById("inviteMessageBox").value;
-            copyText(text, "Invite message and link copied");
-        }
-
-        async function shareInvite() {
-            const text = document.getElementById("inviteMessageBox").value.trim();
-            if (!text) {
-                showToast("Invite message is empty");
-                return;
-            }
-
-            if (window.AndroidShare && typeof window.AndroidShare.shareText === "function") {
+        const NativeBridge = {
+            openImagePicker() {
                 try {
-                    window.AndroidShare.shareText(text);
-                    return;
+                    if (window.Android && typeof window.Android.pickProfileImage === "function") {
+                        window.Android.pickProfileImage();
+                        return;
+                    }
+                    if (window.Sketchware && typeof window.Sketchware.pickProfileImage === "function") {
+                        window.Sketchware.pickProfileImage();
+                        return;
+                    }
                 } catch (e) {}
+
+                const input = document.getElementById("settings-photo-input");
+                if (input) {
+                    input.value = "";
+                    input.click();
+                }
+            },
+            openUrl(url) {
+                if (!url) return;
+                try {
+                    if (window.Android && typeof window.Android.openUrl === "function") {
+                        window.Android.openUrl(url);
+                        return;
+                    }
+                    window.location.href = url;
+                } catch (e) {
+                    window.location.href = url;
+                }
+            },
+            downloadFile(url, fileName) {
+                if (!url) return false;
+                try {
+                    if (window.Android && typeof window.Android.downloadFile === "function") {
+                        window.Android.downloadFile(url, fileName || "MGSML-SKY.apk");
+                        return true;
+                    }
+                    if (window.Sketchware && typeof window.Sketchware.downloadFile === "function") {
+                        window.Sketchware.downloadFile(url, fileName || "MGSML-SKY.apk");
+                        return true;
+                    }
+                } catch (e) {}
+                this.openUrl(url);
+                return true;
+            },
+            shareText(text) {
+                try {
+                    if (window.Android && typeof window.Android.shareText === "function") {
+                        window.Android.shareText(text);
+                        return true;
+                    }
+                    if (window.Sketchware && typeof window.Sketchware.shareText === "function") {
+                        window.Sketchware.shareText(text);
+                        return true;
+                    }
+                } catch (e) {}
+                return false;
+            },
+            notifyStatus(msg) {
+                try {
+                    if (window.Android && typeof window.Android.showToast === "function") {
+                        window.Android.showToast(msg);
+                    }
+                } catch (e) {}
+            }
+        };
+
+        window.onNativeImageSelected = function(base64OrDataUrl) {
+            if (!base64OrDataUrl) return;
+            const formatted = base64OrDataUrl.startsWith("data:image")
+                ? base64OrDataUrl
+                : "data:image/jpeg;base64," + base64OrDataUrl;
+            persistProfileImage(formatted);
+        };
+
+        function triggerProfileImagePicker() {
+            NativeBridge.openImagePicker();
+        }
+
+        function normalizeUid(raw) {
+            let id = (raw || "").trim().toUpperCase();
+            if (!id) return "";
+            if (/^\d+$/.test(id)) id = "MGSML" + id;
+            return id;
+        }
+
+        function resolveUid() {
+            const params = new URLSearchParams(window.location.search);
+            const urlUid = normalizeUid(params.get("uid") || "");
+            const hashUid = normalizeUid((window.location.hash || "").replace("#", ""));
+            const activeLocal = normalizeUid(storage.get("mgsml_active_user"));
+            const legacyLocal = normalizeUid(storage.get("mgsml_user_id"));
+
+            const uid = urlUid || (hashUid.startsWith("MGSML") ? hashUid : "") || activeLocal || legacyLocal;
+            if (uid) {
+                storage.set("mgsml_active_user", uid);
+            }
+            return uid;
+        }
+
+        function appendUidToUrl(baseUrl, uid) {
+            if (!baseUrl) return DEFAULT_HEAD_PAGE_URL;
+            if (!uid) return baseUrl;
+            return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}uid=${encodeURIComponent(uid)}`;
+        }
+
+        function goToHeadPage() {
+            NativeBridge.openUrl(appendUidToUrl(headPageUrl, currentUid));
+        }
+
+        function syncDownloadSlots() {
+            const ghBtn = document.getElementById("btn-download-github");
+            const ghBadge = document.getElementById("badge-github-slot");
+            const psBtn = document.getElementById("btn-download-playstore");
+            const psBadge = document.getElementById("badge-playstore-slot");
+
+            const ghActive = Boolean(githubReleaseUrl);
+            const psActive = Boolean(playStoreUrl);
+
+            if (ghBtn) {
+                ghBtn.disabled = !ghActive;
+                ghBtn.style.opacity = ghActive ? "1" : "0.45";
+                ghBtn.innerText = ghActive ? "⬇ Download GitHub Release APK" : "GitHub APK (Inactive)";
+            }
+            if (ghBadge) {
+                ghBadge.className = "slot-badge " + (ghActive ? "active" : "inactive");
+                ghBadge.innerText = ghActive ? "ACTIVE" : "INACTIVE";
+            }
+
+            if (psBtn) {
+                psBtn.disabled = !psActive;
+                psBtn.style.opacity = psActive ? "1" : "0.45";
+                psBtn.innerText = psActive ? "▶ Download on Play Store" : "Play Store (Inactive)";
+            }
+            if (psBadge) {
+                psBadge.className = "slot-badge " + (psActive ? "active" : "inactive");
+                psBadge.innerText = psActive ? "ACTIVE" : "INACTIVE";
+            }
+        }
+
+        function triggerDownloadSlot(slot) {
+            const statusEl = document.getElementById("share-status");
+            const isGithub = slot === "github";
+            const url = isGithub ? githubReleaseUrl : playStoreUrl;
+
+            if (!url) {
+                if (statusEl) {
+                    statusEl.style.color = "var(--gold)";
+                    statusEl.innerText = isGithub
+                        ? "GitHub Release APK slot is inactive."
+                        : "Play Store download slot is inactive.";
+                }
+                return;
+            }
+
+            if (isGithub) {
+                NativeBridge.downloadFile(url, "MGSML-SKY.apk");
+                if (statusEl) {
+                    statusEl.style.color = "var(--accent-green)";
+                    statusEl.innerText = "✔ Starting GitHub Release APK download...";
+                }
+            } else {
+                NativeBridge.openUrl(url);
+                if (statusEl) {
+                    statusEl.style.color = "var(--accent-green)";
+                    statusEl.innerText = "✔ Opening Play Store link...";
+                }
+            }
+        }
+
+        function buildInviteMessage() {
+            const refId = normalizeUid(currentUid) || "MGSML2000";
+            const baseUrl = headPageUrl || DEFAULT_HEAD_PAGE_URL;
+            const inviteLink = `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}ref=${encodeURIComponent(refId)}`;
+
+            const downloadLines = [];
+            if (githubReleaseUrl) downloadLines.push(`GitHub Release APK: ${githubReleaseUrl}`);
+            if (playStoreUrl) downloadLines.push(`Play Store: ${playStoreUrl}`);
+            const downloadBlock = downloadLines.length ? `\n${downloadLines.join("\n")}` : "";
+
+            return (
+                `MGSML SKY PROJECT - Official Invitation\n\n` +
+                `Sponsor / Referral ID: ${refId}\n` +
+                `Step 1: Download and install the MGSML SKY app first.${downloadBlock}\n` +
+                `Step 2: Sign up using the link & Sponsor / Referral ID above.\n\n` +
+                `Sign Up Link: ${inviteLink}`
+            );
+        }
+
+        function updateShareBox() {
+            const box = document.getElementById("share-invite-box");
+            if (box) box.value = buildInviteMessage();
+        }
+
+        async function shareInviteMessage() {
+            const msg = buildInviteMessage();
+            const statusEl = document.getElementById("share-status");
+            updateShareBox();
+
+            if (NativeBridge.shareText(msg)) {
+                statusEl.style.color = "var(--accent-green)";
+                statusEl.innerText = "✔ Share sheet opened.";
+                return;
             }
 
             if (navigator.share) {
                 try {
-                    await navigator.share({
-                        title: "MGSML SKY PROJECT Invite",
-                        text: text
-                    });
+                    await navigator.share({ title: "MGSML SKY PROJECT", text: msg });
+                    statusEl.style.color = "var(--accent-green)";
+                    statusEl.innerText = "✔ Invite shared.";
                     return;
-                } catch (err) {
-                    if (err && err.name === "AbortError") return;
+                } catch (e) {}
+            }
+
+            await copyInviteMessage();
+        }
+
+        async function copyInviteMessage() {
+            const msg = buildInviteMessage();
+            const statusEl = document.getElementById("share-status");
+            updateShareBox();
+
+            try {
+                await navigator.clipboard.writeText(msg);
+                statusEl.style.color = "var(--accent-green)";
+                statusEl.innerText = "✔ Invitation message copied.";
+                NativeBridge.notifyStatus("Invite copied");
+            } catch (e) {
+                const box = document.getElementById("share-invite-box");
+                if (box) {
+                    box.focus();
+                    box.select();
+                }
+                statusEl.style.color = "var(--gold)";
+                statusEl.innerText = "Select and copy the message manually.";
+            }
+        }
+
+        function openMiningHub(token) {
+            const rawUrl = miningLinksMap[token] || headPageUrl;
+            NativeBridge.openUrl(appendUidToUrl(rawUrl, currentUid));
+        }
+
+        function renderMiningHubs() {
+            const grid = document.getElementById("mining-hubs-list");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            const featured = ["SKY", "BLH", "JKR", "MGSML", "STAR", "MG"];
+            featured.forEach(token => {
+                const url = miningLinksMap[token];
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "hub-btn" + (url ? " active" : "");
+                btn.innerHTML = `<span>${token} Miner</span><span>${url ? "↗" : "Head"}</span>`;
+                btn.onclick = () => openMiningHub(token);
+                grid.appendChild(btn);
+            });
+        }
+
+        function detachListeners() {
+            if (unsubUser) { unsubUser(); unsubUser = null; }
+            if (unsubCms) { unsubCms(); unsubCms = null; }
+            if (unsubUsersCollection) { unsubUsersCollection(); unsubUsersCollection = null; }
+        }
+
+        async function logoutCurrentSession() {
+            const statusEl = document.getElementById("settings-status");
+            statusEl.style.color = "var(--gold)";
+            statusEl.innerText = "Logging out...";
+
+            detachListeners();
+            if (authUnsub) { authUnsub(); authUnsub = null; }
+
+            try {
+                await auth.signOut();
+            } catch (e) {
+                console.log("Auth signOut note:", e);
+            }
+
+            const keysToRemove = [
+                "mgsml_active_user",
+                "mgsml_user_id",
+                "mgsml_profile_photo",
+                "mgsml_session_uid"
+            ];
+            if (currentUid) keysToRemove.push("mgsml_profile_photo_" + currentUid);
+            keysToRemove.forEach(k => storage.remove(k));
+            storage.clearSession();
+
+            currentUid = "";
+            currentUser = null;
+            walletInitializedForUid = "";
+
+            NativeBridge.notifyStatus("Logged out");
+            const target = `${headPageUrl}${headPageUrl.includes("?") ? "&" : "?"}logged_out=1`;
+            window.location.replace(target);
+        }
+
+        function parseSafeNumber(v) {
+            if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+            if (typeof v === "string") {
+                const cleaned = v.replace(/[^0-9.-]/g, "");
+                const n = Number(cleaned);
+                return Number.isFinite(n) ? n : 0;
+            }
+            return 0;
+        }
+
+        function getBalance(data, tokenName) {
+            if (!data) return 0;
+            const upper = String(tokenName || "").toUpperCase();
+
+            if (data.wallets && typeof data.wallets === "object") {
+                if (data.wallets[upper] !== undefined && data.wallets[upper] !== null) {
+                    return parseSafeNumber(data.wallets[upper]);
+                }
+                const key = Object.keys(data.wallets).find(k => k.toUpperCase() === upper);
+                if (key !== undefined && data.wallets[key] !== undefined && data.wallets[key] !== null) {
+                    return parseSafeNumber(data.wallets[key]);
                 }
             }
 
-            copyText(text, "Message copied! Opening WhatsApp...");
-            setTimeout(() => {
-                window.location.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-            }, 350);
+            const aliases = tokenAliasMap[upper] || [];
+            for (const alias of aliases) {
+                if (data[alias] !== undefined && data[alias] !== null) {
+                    return parseSafeNumber(data[alias]);
+                }
+            }
+
+            const lowerDefault = upper.toLowerCase() + "Balance";
+            if (data[lowerDefault] !== undefined && data[lowerDefault] !== null) {
+                return parseSafeNumber(data[lowerDefault]);
+            }
+            if (data[upper] !== undefined && data[upper] !== null) {
+                return parseSafeNumber(data[upper]);
+            }
+
+            if (data.tokenName && String(data.tokenName).toUpperCase() === upper && data.tokenBalance !== undefined) {
+                return parseSafeNumber(data.tokenBalance);
+            }
+
+            return 0;
         }
 
-        function copyText(value, successMessage) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(value)
-                    .then(() => showToast(successMessage))
-                    .catch(() => fallbackCopy(value, successMessage));
-            } else {
-                fallbackCopy(value, successMessage);
+        async function ensureAllTokensInUserDoc(uid, data) {
+            if (!uid || !data || walletInitializedForUid === uid) return;
+            walletInitializedForUid = uid;
+
+            const existingWallets = (data.wallets && typeof data.wallets === "object") ? data.wallets : {};
+            const missingPatch = {};
+            let hasMissing = false;
+
+            globalTokens.forEach(tk => {
+                const keyExists = Object.prototype.hasOwnProperty.call(existingWallets, tk);
+                if (!keyExists) {
+                    hasMissing = true;
+                    const aliasVal = getBalance({ ...data, wallets: {} }, tk);
+                    missingPatch[`wallets.${tk}`] = aliasVal;
+                }
+            });
+
+            if (hasMissing) {
+                try {
+                    await db.collection("users").doc(uid).update(missingPatch);
+                } catch (e) {
+                    console.log("Wallet backfill note:", e);
+                }
             }
         }
 
-        function fallbackCopy(value, successMessage) {
-            const temp = document.createElement("textarea");
-            temp.value = value;
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand("copy");
-            } catch (e) {}
-            document.body.removeChild(temp);
-            showToast(successMessage);
+        function renderAvatarImage(src) {
+            const img = document.getElementById("hero-avatar-img");
+            const emoji = document.getElementById("hero-avatar-emoji");
+            if (src && src.trim() !== "") {
+                img.src = src;
+                img.style.display = "block";
+                emoji.style.display = "none";
+            } else {
+                img.src = "";
+                img.style.display = "none";
+                emoji.style.display = "block";
+            }
         }
 
-        function saveAffiliateSettings() {
-            if (!isAdminLoggedIn()) {
-                showToast("Please login as admin first");
+        function computeEarningsAndRewards(data) {
+            const activeToken = (data && data.tokenName) ? data.tokenName : "SKY";
+            const walletBal = getBalance(data, activeToken);
+
+            const refToken = referralConfig.token || activeToken;
+            const refRate = parseSafeNumber(referralConfig.amount);
+            const directCount = directReferrals.length;
+
+            const rewardMap = (data && data.referralRewardsByUser && typeof data.referralRewardsByUser === "object")
+                ? data.referralRewardsByUser
+                : {};
+
+            let totalRefReward = 0;
+            if (Object.keys(rewardMap).length > 0) {
+                Object.values(rewardMap).forEach(val => {
+                    totalRefReward += parseSafeNumber(val);
+                });
+            } else if (data && data.referralEarned !== undefined) {
+                totalRefReward = parseSafeNumber(data.referralEarned);
+            } else {
+                totalRefReward = directCount * refRate;
+            }
+
+            let totalEarned = 0;
+            if (data && (data.totalEarned !== undefined || data.earnedTokens !== undefined)) {
+                totalEarned = parseSafeNumber(data.totalEarned ?? data.earnedTokens);
+            } else {
+                const miningEarned = parseSafeNumber(data && data.miningEarned);
+                const taskEarned = parseSafeNumber(data && data.taskEarned);
+                const sumParts = miningEarned + taskEarned + totalRefReward;
+                totalEarned = Math.max(walletBal, sumParts);
+            }
+
+            document.getElementById("stat-wallet-bal").innerText = `${walletBal} ${activeToken}`;
+            document.getElementById("stat-total-earned").innerText = `${totalEarned} ${activeToken}`;
+            document.getElementById("stat-referral-rewards").innerText = `${totalRefReward} ${refToken}`;
+            document.getElementById("net-reward-rate").innerText = `${refRate} ${refToken}`;
+
+            renderReferralTree(rewardMap, refToken, refRate);
+        }
+
+        function buildTreeHtml(node, level, visited, rewardMap, refToken, refRate) {
+            if (!node || visited.has(node.userId)) return "";
+            visited.add(node.userId);
+
+            const mName = node.name || "Member";
+            const mUid = node.userId;
+            const earnedFromMember = (rewardMap[mUid] !== undefined)
+                ? parseSafeNumber(rewardMap[mUid])
+                : (level === 1 ? refRate : 0);
+
+            const rewardBadge = earnedFromMember > 0
+                ? `<span style="color: var(--accent-green); font-weight: 900;">+${earnedFromMember} ${refToken}</span>`
+                : `<span style="color: var(--text-muted); font-weight: 700;">Level ${level}</span>`;
+
+            let childrenHtml = "";
+            if (node.children && node.children.length > 0) {
+                const branchNodes = node.children
+                    .map(child => buildTreeHtml(child, level + 1, visited, rewardMap, refToken, refRate))
+                    .join("");
+                if (branchNodes) {
+                    childrenHtml = `<div class="tree-branch">${branchNodes}</div>`;
+                }
+            }
+
+            return `
+                <div class="tree-node">
+                    <div>
+                        <b style="color: #ffffff;">${mName}</b>
+                        <span class="tree-level-badge">L${level}</span><br>
+                        <span style="color: var(--primary-sky);">${mUid}</span>
+                    </div>
+                    <div style="text-align: right;">${rewardBadge}</div>
+                </div>
+                ${childrenHtml}
+            `;
+        }
+
+        function renderReferralTree(rewardMap, refToken, refRate) {
+            const container = document.getElementById("referral-tree-view");
+            const rootName = (currentUser && currentUser.name) ? currentUser.name : currentUid;
+
+            if (!directReferrals.length) {
+                container.innerHTML = `
+                    <div class="tree-root-node">🟢 ${rootName} (${currentUid}) — Root</div>
+                    <div style="font-size: 11px; color: var(--text-muted);">No referrals found under ${currentUid} yet.</div>
+                `;
                 return;
             }
-            affiliateConfig.appDownloadUrl = document.getElementById("adminDownloadUrl").value.trim();
-            affiliateConfig.signupUrl = document.getElementById("adminSignupUrl").value.trim() || defaultConfig.signupUrl;
-            affiliateConfig.customRefId = document.getElementById("adminCustomRefId").value.trim().toUpperCase();
-            affiliateConfig.inviteTemplate = document.getElementById("adminInviteTemplate").value;
 
-            saveLocalFallback(affiliateConfig);
-            refreshUI();
+            const visited = new Set([currentUid.toUpperCase()]);
+            const branchesHtml = directReferrals
+                .map(member => buildTreeHtml(member, 1, visited, rewardMap, refToken, refRate))
+                .join("");
 
-            if (firebaseDbRef) {
-                firebaseDbRef.set(affiliateConfig)
-                    .then(() => showToast("Saved to Firebase & synced"))
-                    .catch((err) => {
-                        console.warn("Firebase save error:", err);
-                        showToast("Saved locally (check Firebase rules)");
+            container.innerHTML = `
+                <div class="tree-root-node">🟢 ${rootName} (${currentUid}) — Total Team: ${totalDownlineCount}</div>
+                <div class="tree-branch">${branchesHtml}</div>
+            `;
+        }
+
+        function subscribeNetworkAndTree(rootUid) {
+            if (unsubUsersCollection) unsubUsersCollection();
+            const cleanRoot = normalizeUid(rootUid);
+
+            unsubUsersCollection = db.collection("users").onSnapshot(snap => {
+                const childrenBySponsor = {};
+
+                snap.forEach(doc => {
+                    const d = doc.data();
+                    const uid = normalizeUid(d.userId || doc.id);
+                    const sponsor = normalizeUid(d.sponsor || "");
+                    const node = { ...d, _docId: doc.id, userId: uid, sponsor: sponsor, children: [] };
+
+                    if (sponsor) {
+                        if (!childrenBySponsor[sponsor]) childrenBySponsor[sponsor] = [];
+                        childrenBySponsor[sponsor].push(node);
+                    }
+                });
+
+                function attachChildren(parentNode, seen) {
+                    if (seen.has(parentNode.userId)) return;
+                    seen.add(parentNode.userId);
+                    const kids = childrenBySponsor[parentNode.userId] || [];
+                    parentNode.children = kids.map(k => {
+                        const copy = { ...k, children: [] };
+                        attachChildren(copy, new Set(seen));
+                        return copy;
                     });
-            } else {
-                showToast("Settings saved (add FIREBASE_CONFIG for cloud sync)");
+                }
+
+                directReferrals = (childrenBySponsor[cleanRoot] || []).map(k => {
+                    const copy = { ...k, children: [] };
+                    attachChildren(copy, new Set([cleanRoot]));
+                    return copy;
+                });
+
+                const visitedCount = new Set([cleanRoot]);
+                const queue = [...(childrenBySponsor[cleanRoot] || [])];
+                let count = 0;
+
+                while (queue.length > 0) {
+                    const curr = queue.shift();
+                    if (visitedCount.has(curr.userId)) continue;
+                    visitedCount.add(curr.userId);
+                    count++;
+                    const nextKids = childrenBySponsor[curr.userId] || [];
+                    nextKids.forEach(nk => queue.push(nk));
+                }
+
+                totalDownlineCount = count;
+                document.getElementById("stat-downline-count").innerText = totalDownlineCount;
+                document.getElementById("net-direct-count").innerText = directReferrals.length;
+                document.getElementById("net-total-downline").innerText = totalDownlineCount;
+
+                if (currentUser) computeEarningsAndRewards(currentUser);
+            }, () => {});
+        }
+
+        function setProfileCardsVisible(visible) {
+            document.getElementById("hero-card").style.display = visible ? "flex" : "none";
+            ["details-card", "share-card", "hubs-card", "settings-card", "network-card", "wallets-card"]
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = visible ? "block" : "none";
+                });
+        }
+
+        function renderProfile(data) {
+            currentUser = data;
+            const uid = normalizeUid(data.userId || currentUid);
+            const fullName = data.name || "MGSML Member";
+            const email = data.email || "Not set";
+            const phone = data.phone || "Not set";
+            const whatsapp = data.whatsapp || data.phone || "Not set";
+            const sponsor = data.sponsorName ? `${data.sponsor} (${data.sponsorName})` : (data.sponsor || "None");
+
+            document.getElementById("no-user-card").style.display = "none";
+            setProfileCardsVisible(true);
+
+            document.getElementById("hero-name").innerText = fullName;
+            document.getElementById("hero-uid").innerText = `ID: ${uid}`;
+
+            document.getElementById("info-name").innerText = fullName;
+            document.getElementById("info-uid").innerText = uid;
+            document.getElementById("info-email").innerText = email;
+            document.getElementById("info-phone").innerText = phone;
+            document.getElementById("info-whatsapp").innerText = whatsapp;
+            document.getElementById("info-sponsor").innerText = sponsor;
+
+            const nameInp = document.getElementById("settings-name-input");
+            const waInp = document.getElementById("settings-whatsapp-input");
+            if (nameInp && document.activeElement !== nameInp) nameInp.value = fullName;
+            if (waInp && document.activeElement !== waInp) waInp.value = data.whatsapp || "";
+
+            const localPhoto = storage.get("mgsml_profile_photo_" + uid);
+            renderAvatarImage(data.photoUrl || localPhoto);
+
+            const walletsGrid = document.getElementById("wallets-list");
+            walletsGrid.innerHTML = "";
+            globalTokens.forEach(token => {
+                const bal = getBalance(data, token);
+                const valColor = bal > 0 ? "var(--accent-green)" : "var(--text-muted)";
+                const borderColor = bal > 0 ? "rgba(16, 185, 129, 0.45)" : "#1e293b";
+                const chip = document.createElement("div");
+                chip.className = "wallet-chip";
+                chip.style.borderColor = borderColor;
+                chip.innerHTML = `<span>${token}</span><span style="color: ${valColor};">${bal}</span>`;
+                walletsGrid.appendChild(chip);
+            });
+
+            updateShareBox();
+            computeEarningsAndRewards(data);
+            ensureAllTokensInUserDoc(uid, data);
+        }
+
+        function compressImage(file, done) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 260;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    done(canvas.toDataURL("image/jpeg", 0.72));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function persistProfileImage(dataUrl) {
+            if (!currentUid) return alert("No active user found.");
+            const statusEl = document.getElementById("settings-status");
+            renderAvatarImage(dataUrl);
+            storage.set("mgsml_profile_photo_" + currentUid, dataUrl);
+            statusEl.style.color = "var(--primary-sky)";
+            statusEl.innerText = "Saving profile image to Firebase...";
+            try {
+                await db.collection("users").doc(currentUid).set({
+                    photoUrl: dataUrl,
+                    photoUpdatedAt: new Date().toISOString()
+                }, { merge: true });
+                statusEl.style.color = "var(--accent-green)";
+                statusEl.innerText = "✔ Profile image saved permanently to Firebase!";
+                NativeBridge.notifyStatus("Profile image updated");
+            } catch (err) {
+                statusEl.style.color = "var(--gold)";
+                statusEl.innerText = "Saved locally; Firestore error: " + err.message;
             }
         }
 
-        function resetAffiliateSettings() {
-            if (!isAdminLoggedIn()) {
-                showToast("Please login as admin first");
+        function handleSettingsPhotoChange(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!currentUid) return alert("No active user found.");
+            const statusEl = document.getElementById("settings-status");
+            statusEl.style.color = "var(--primary-sky)";
+            statusEl.innerText = "Processing profile image...";
+            compressImage(file, persistProfileImage);
+        }
+
+        async function saveProfileSettings() {
+            if (!currentUid) return alert("No active user found.");
+            const newName = (document.getElementById("settings-name-input").value || "").trim();
+            const newWhatsapp = (document.getElementById("settings-whatsapp-input").value || "").trim();
+            const statusEl = document.getElementById("settings-status");
+            if (!newName) {
+                statusEl.style.color = "var(--danger)";
+                statusEl.innerText = "Please enter your full name.";
                 return;
             }
             try {
-                localStorage.removeItem(CONFIG_KEY);
-                localStorage.removeItem("mgsml_last_ref_id");
-            } catch (e) {}
-            affiliateConfig = Object.assign({}, defaultConfig);
-            saveLocalFallback(affiliateConfig);
-            refreshUI();
-
-            if (firebaseDbRef) {
-                firebaseDbRef.set(affiliateConfig)
-                    .then(() => showToast("Reset & synced to Firebase"))
-                    .catch((err) => console.warn(err));
-            } else {
-                showToast("Reset to default settings");
+                await db.collection("users").doc(currentUid).set({
+                    name: newName,
+                    whatsapp: newWhatsapp,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                statusEl.style.color = "var(--accent-green)";
+                statusEl.innerText = "✔ Profile settings saved to Firebase!";
+                NativeBridge.notifyStatus("Profile settings saved");
+            } catch (err) {
+                statusEl.style.color = "var(--danger)";
+                statusEl.innerText = "Failed to save settings: " + err.message;
             }
         }
 
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById("toastBox");
-            toast.textContent = msg;
-            toast.style.display = "block";
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.style.display = "none";
-            }, 2400);
+        function subscribeCms() {
+            if (unsubCms) unsubCms();
+            unsubCms = db.collection("settings").doc("admin_cms").onSnapshot(doc => {
+                if (doc.exists) {
+                    const d = doc.data();
+                    if (d.referralConfig) {
+                        referralConfig = { token: d.referralConfig.token || "SKY", amount: parseSafeNumber(d.referralConfig.amount) };
+                    } else if (d.tokensConfig) {
+                        referralConfig = { token: d.tokensConfig.selectedToken || "SKY", amount: parseSafeNumber(d.tokensConfig.tokenAmount) };
+                    }
+
+                    if (typeof d.headPageUrl === "string" && d.headPageUrl.trim()) {
+                        headPageUrl = d.headPageUrl.trim();
+                    }
+
+                    const rawGh = d.githubReleaseUrl || d.githubApkUrl || d.appDownloadUrl || d.apkUrl || "";
+                    const rawPs = d.playStoreUrl || "";
+                    githubReleaseUrl = typeof rawGh === "string" ? rawGh.trim() : "";
+                    playStoreUrl = typeof rawPs === "string" ? rawPs.trim() : "";
+
+                    const rawLinks = d.miningLinks || d.tokenLinks || d.moduleLinks || {};
+                    miningLinksMap = {};
+                    Object.keys(rawLinks).forEach(k => {
+                        const val = rawLinks[k];
+                        if (typeof val === "string" && val.trim()) {
+                            miningLinksMap[String(k).toUpperCase()] = val.trim();
+                        }
+                    });
+                    renderMiningHubs();
+                    syncDownloadSlots();
+                    updateShareBox();
+                }
+                if (currentUser) computeEarningsAndRewards(currentUser);
+            }, () => {});
+        }
+
+        function showEmptySession() {
+            document.getElementById("no-user-card").style.display = "block";
+            setProfileCardsVisible(false);
+        }
+
+        function refreshAllData() {
+            const nextUid = resolveUid();
+            if (nextUid !== currentUid) walletInitializedForUid = "";
+            currentUid = nextUid;
+
+            if (!currentUid) {
+                showEmptySession();
+                return;
+            }
+
+            if (unsubUser) unsubUser();
+            unsubUser = db.collection("users").doc(currentUid).onSnapshot(doc => {
+                if (doc.exists) {
+                    renderProfile(doc.data());
+                } else {
+                    showEmptySession();
+                }
+            }, err => console.error("User profile sync error:", err));
+
+            subscribeNetworkAndTree(currentUid);
         }
 
         window.addEventListener("DOMContentLoaded", () => {
-            refreshUI();
-            initFirebaseSync();
+            renderMiningHubs();
+            syncDownloadSlots();
+            updateShareBox();
+            subscribeCms();
+            refreshAllData();
+
+            authUnsub = auth.onAuthStateChanged(user => {
+                if (!user && !resolveUid()) {
+                    showEmptySession();
+                }
+            });
         });
     </script>
 </body>
